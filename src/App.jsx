@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 
 function Toggle({ checked, onChange }) {
   return (
@@ -31,11 +31,34 @@ export default function WorkspaceGovernanceControls() {
   const [itLink, setItLink] = useState(initial.itLink);
   const [exceptionRoles, setExceptionRoles] = useState(initial.exceptionRoles);
   const [showRoleMenu, setShowRoleMenu] = useState(false);
+  const roleBoxRef = useRef(null);
+  useEffect(() => {
+    if (!showRoleMenu) return;
+    const handleOutside = (e) => {
+      if (roleBoxRef.current && !roleBoxRef.current.contains(e.target)) {
+        setShowRoleMenu(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, [showRoleMenu]);
 
   const [limitInternal, setLimitInternal] = useState(initial.limitInternal);
   const [allowedPeople, setAllowedPeople] = useState(initial.allowedPeople);
   const [peopleInput, setPeopleInput] = useState("");
   const [showPeopleMenu, setShowPeopleMenu] = useState(false);
+  const peopleBoxRef = useRef(null);
+
+  useEffect(() => {
+    if (!showPeopleMenu) return;
+    const handleOutside = (e) => {
+      if (peopleBoxRef.current && !peopleBoxRef.current.contains(e.target)) {
+        setShowPeopleMenu(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, [showPeopleMenu]);
 
   const [showPreview, setShowPreview] = useState(false);
   const [showItValidation, setShowItValidation] = useState(false);
@@ -163,24 +186,21 @@ export default function WorkspaceGovernanceControls() {
 
             
             {itRestriction && (
-              <div className="space-y-2 relative">
+              <div ref={roleBoxRef} className="space-y-2 relative">
                 <div className="flex items-center justify-between">
                   <div>
                     <label className="block text-sm font-medium">Exception roles</label>
                     <p className="text-xs text-neutral-600">Roles that can still create workspaces in Postman.</p>
                   </div>
-                  <button
-                    className="text-sm font-medium rounded-md px-3 py-1 ring-1 ring-neutral-300 hover:bg-neutral-100"
-                    onClick={() => setShowRoleMenu((s) => !s)}
-                  >
-                    Select roles
-                  </button>
                 </div>
-                <div className="flex flex-wrap gap-2 pt-2 rounded-md border border-neutral-300 px-2 py-2">
+                <div
+                  className="flex flex-wrap gap-2 pt-2 rounded-md border border-neutral-300 px-2 py-2"
+                  onClick={() => setShowRoleMenu((s) => !s)}
+                >
                   {exceptionRoles.map((r) => (
                     <span key={r} className="inline-flex items-center gap-1 rounded-full bg-neutral-100 px-2 py-1 text-xs">
                       {r}
-                      <button aria-label={`Remove ${r}`} onClick={() => toggleRole(r)} className="text-neutral-500">×</button>
+                      <button aria-label={`Remove ${r}`} onClick={(e) => { e.stopPropagation(); toggleRole(r); }} className="text-neutral-500">×</button>
                     </span>
                   ))}
                 </div>
@@ -207,11 +227,6 @@ export default function WorkspaceGovernanceControls() {
                         </div>
                       ))}
                     </div>
-                    <div className="mt-3 flex justify-end">
-                      <button className="text-sm rounded-md px-3 py-1 ring-1 ring-neutral-300 hover:bg-neutral-100" onClick={() => setShowRoleMenu(false)}>
-                        Done
-                      </button>
-                    </div>
                   </div>
                 )}
               </div>
@@ -231,12 +246,12 @@ export default function WorkspaceGovernanceControls() {
             </div>
 
             {limitInternal && (
-              <div className="space-y-2 relative">
+              <div ref={peopleBoxRef} className="space-y-2 relative">
                 <label className="block text-sm font-medium">Assigned people and groups</label>
                 <p className="text-xs text-neutral-600">Can review internal workspace visibility requests.</p>
                 <div className={`w-full rounded-md border ${peopleError ? 'border-red-400' : 'border-neutral-300'} px-2 py-2`}
                      onClick={() => {
-                       setShowPeopleMenu(true);
+                       setShowPeopleMenu((s) => !s);
                      }}>
                   <div className="flex flex-wrap gap-2">
                     {allowedPeople.map((p) => (
