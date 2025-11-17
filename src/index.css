@@ -139,5 +139,5 @@ html, body, #root { height: 100%; }
 .as-breadcrumbs { margin-bottom: 32px; }
 .as-h1 { font-size: 20px; font-weight: 700; margin: 0 0 4px; }
 .as-subtitle { font-size: 14px; color: #475569; margin: 0 0 16px; }
-.as-content { padding: 12px 8px 24px; }
+.as-content { padding: 0 8px 24px; }
 .as-narrow { max-width: 700px; }
