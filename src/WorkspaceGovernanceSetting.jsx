@@ -326,13 +326,13 @@ export default function WorkspaceGovernanceSetting() {
                             <div className="mb-3 text-xs font-semibold text-neutral-500 uppercase tracking-wide text-left">{category}</div>
                             <div className="space-y-2">
                               {roles.map((role) => (
-                                <label key={role} className={`cursor-pointer text-left ${role === 'Developer' ? 'opacity-50 cursor-not-allowed' : 'hover:bg-neutral-50 -mx-1 px-1 py-1 rounded'}`}>
+                                <label key={role} className={`cursor-pointer ${role === 'Developer' ? 'opacity-50 cursor-not-allowed' : 'hover:bg-neutral-50 -mx-1 px-1 py-1 rounded'}`}>
                                   <input
                                     type="checkbox"
                                     disabled={role === 'Developer'}
                                     checked={exceptionRoles.includes(role)}
                                     onChange={() => { toggleRole(role); setTouched(true); }}
-                                    className="w-4 h-4 rounded border-neutral-300 text-blue-600 focus:ring-blue-500"
+                                    className="rounded border-neutral-300 text-blue-600 focus:ring-blue-500"
                                   />
                                   <span className="text-sm text-neutral-700">{role}</span>
                                 </label>
