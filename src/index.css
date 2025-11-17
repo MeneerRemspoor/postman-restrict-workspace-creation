@@ -66,10 +66,9 @@ html, body, #root { height: 100%; }
 .page-desc { font-size: 14px; color: var(--content-secondary); margin-bottom: 32px; max-width: 75ch; }
 
 /* Card selector row */
-.card-row { display: flex; gap: 32px; align-items: stretch; margin-bottom: 12px; }
+.card-row { display: flex; gap: 32px; align-items: center; margin-bottom: 12px; }
 .card {
   position: relative;
-  flex: 1;
   display: flex;
   align-items: center;
   gap: 8px;
