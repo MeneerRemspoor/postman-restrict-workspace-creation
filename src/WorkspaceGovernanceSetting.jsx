@@ -282,12 +282,12 @@ export default function WorkspaceGovernanceSetting() {
                 <div>
                   <label className="wg-label">Message</label>
                   <p className="wg-help">Shown when members try to create a workspace in Postman.</p>
-                  <div className="flex items-center gap-2 mb-2">
-                    <button className="text-xs px-2 py-1 rounded border border-neutral-300 hover:bg-neutral-50" onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n**bold**" : "**bold**"))}><strong>B</strong></button>
-                    <button className="text-xs px-2 py-1 rounded border border-neutral-300 hover:bg-neutral-50" onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n*italic*" : "*italic*"))}><em>I</em></button>
-                    <button className="text-xs px-2 py-1 rounded border border-neutral-300 hover:bg-neutral-50" onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? '\n[link](https://example.com)' : '[link](https://example.com)'))}>Link</button>
-                    <button className="text-xs px-2 py-1 rounded border border-neutral-300 hover:bg-neutral-50" onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n- item" : "- item"))}>List</button>
-                    <button className="text-xs px-2 py-1 rounded border border-neutral-300 hover:bg-neutral-50" onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n`code`" : "`code`"))}>Code</button>
+                  <div className="wg-richtext-toolbar">
+                    <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n**bold**" : "**bold**"))}><strong>B</strong></button>
+                    <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n*italic*" : "*italic*"))}><em>I</em></button>
+                    <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? '\n[link](https://example.com)' : '[link](https://example.com)'))}>Link</button>
+                    <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n- item" : "- item"))}>List</button>
+                    <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n`code`" : "`code`"))}>Code</button>
                   </div>
                   <textarea
                     className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-300"
