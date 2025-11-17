@@ -16,7 +16,7 @@ const messages = {
   labelExceptionRoles: "Exception roles",
   subtleRolesGroups: "These roles can create and share workspaces with org-wide visibility and approve visibility requests.",
   subtleExceptionRoles: "These roles can create and share workspaces in Postman and approve org-wide visibility requests.",
-  messagePlaceholder: "Workspace creation is managed by your IT team. Submit a request through your company's IT portal.",
+  messagePlaceholder: "Workspace creation is managed by your IT team. Submit a request through your company's IT portal or contact your admin for access.",
   previewLabel: "Workspace creation restricted",
   close: "Close",
   save: "Save Changes",
