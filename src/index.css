@@ -66,39 +66,67 @@ html, body, #root { height: 100%; }
 .page-desc { font-size: 14px; color: var(--content-secondary); margin-bottom: 32px; max-width: 75ch; }
 
 /* Card selector row */
-.card-row { display: flex; gap: 12px; align-items: stretch; margin-bottom: 12px; }
+.card-row {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+}
+
+/* base card */
 .card {
-  position: relative;
   flex: 1;
   display: flex;
-  align-items: center;
-  gap: 8px;
-  justify-content: flex-start;
+  flex-direction: column;
+  justify-content: center;
   border: 1px solid #E5E7EB;
   border-radius: 8px;
-  padding: 12px 16px 12px 36px;
   background: #fff;
+  padding: 10px 14px;
   cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
-.card:hover { background: #F9FAFB; }
-.card::before {
-  content: "";
-  position: absolute;
-  left: 14px; top: 50%; transform: translateY(-50%);
-  width: 14px; height: 14px; border-radius: 50%;
-  border: 1px solid #9CA3AF; background: #fff;
-  display: grid; place-items: center;
-  transition: all 0.15s ease;
+
+/* hover */
+.card:hover {
+  background: #F9FAFB;
+  border-color: #D1D5DB;
 }
-.card.selected { border-color: #2563EB; background: #F9FBFF; }
-.card.selected::before {
-  border-color: #2563EB; background: #2563EB;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='white' stroke-width='2' viewBox='0 0 16 16'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M4 8l3 3 5-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-position: center; background-size: 10px 10px;
+
+/* selected state */
+.card.selected {
+  border-color: #93C5FD;
+  background: #F3F6FF;
+  box-shadow: none;
 }
-.card-label { font-size: 14px; font-weight: 400; color: #111827; }
-.card.selected .card-label { font-weight: 600; }
+
+/* radio indicator */
+.card .indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid #9CA3AF;
+  background: #fff;
+  margin-right: 8px;
+}
+.card.selected .indicator {
+  background: #2563EB;
+  border-color: #2563EB;
+}
+
+/* label text */
+.card .label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #111827;
+}
+
+/* optional helper text */
+.card .helper {
+  font-size: 12px;
+  color: #6B7280;
+  line-height: 1.4;
+  margin-top: 2px;
+}
 .card-description { font-size: 14px; color: #111827; line-height: 1.5; margin-top: 0; margin-bottom: 32px !important; max-width: 90%; }
 
 /* Normalized field cluster */

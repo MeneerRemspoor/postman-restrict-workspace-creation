@@ -181,7 +181,10 @@ export default function WorkspaceGovernanceSetting() {
                 id="gov-all"
                 ref={radioRefs[0]}
               >
-                <div className="card-label">{t("optionAll")}</div>
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                  <div className="indicator"></div>
+                  <div className="label">{t("optionAll")}</div>
+                </div>
               </button>
               <button
                 type="button"
@@ -194,7 +197,10 @@ export default function WorkspaceGovernanceSetting() {
                 id="gov-roles"
                 ref={radioRefs[1]}
               >
-                <div className="card-label">{t("optionRoles")}</div>
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                  <div className="indicator"></div>
+                  <div className="label">{t("optionRoles")}</div>
+                </div>
               </button>
               <button
                 type="button"
@@ -207,7 +213,10 @@ export default function WorkspaceGovernanceSetting() {
                 id="gov-it"
                 ref={radioRefs[2]}
               >
-                <div className="card-label">{t("optionIT")}</div>
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                  <div className="indicator"></div>
+                  <div className="label">{t("optionIT")}</div>
+                </div>
               </button>
             </div>
             <div className="card-description">
