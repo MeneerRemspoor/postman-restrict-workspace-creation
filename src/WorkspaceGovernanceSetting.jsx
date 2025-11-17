@@ -226,12 +226,11 @@ export default function WorkspaceGovernanceSetting() {
             </div>
 
             {governanceLevel === GovernanceLevels.SPECIFIC_ROLES && (
-              <div ref={peopleBoxRef} className="relative">
+              <div ref={peopleBoxRef} className="relative mt-6">
                 <div className="field">
                   <label className="field-label">{t("labelRolesGroups")}</label>
                   <p className="field-helper">{t("subtleRolesGroups")}</p>
-                </div>
-                <div className={`w-full rounded-md border ${rolesRequiredError ? 'border-red-400' : 'border-neutral-300'} px-2 py-2`} onClick={() => setShowPeopleMenu((s) => !s)}>
+                  <div className={`w-full rounded-md border ${rolesRequiredError ? 'border-red-400' : 'border-neutral-300'} px-2 py-2`} onClick={() => setShowPeopleMenu((s) => !s)}>
                   <div className="flex flex-wrap gap-2">
                     {rolesOrGroups.map((p) => (
                       <span key={p} className="inline-flex items-center gap-1 rounded-full bg-neutral-100 px-2 py-1 text-xs">
@@ -269,11 +268,12 @@ export default function WorkspaceGovernanceSetting() {
                     ))}
                   </div>
                 )}
+                </div>
               </div>
             )}
 
             {governanceLevel === GovernanceLevels.IT_REQUEST_ONLY && (
-              <div>
+              <div className="mt-6">
                 <div className="field">
                   <label className="field-label">Message</label>
                   <p className="field-helper">Shown when members try to create a workspace in Postman.</p>
