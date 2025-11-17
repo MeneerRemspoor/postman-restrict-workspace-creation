@@ -309,7 +309,7 @@ export default function WorkspaceGovernanceSetting() {
 
                 <div className="field">
                   <label className="field-label">Custom message</label>
-                  <p className="field-helper">This message is shown when members try to create a workspace in Postman.</p>
+                  <p className="field-helper">This message appears when someone tries to create a workspace in Postman.</p>
                   <div className="message-toolbar">
                     <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n**bold**" : "**bold**"))}><strong>B</strong></button>
                     <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n*italic*" : "*italic*"))}><em>I</em></button>
