@@ -81,7 +81,7 @@ html, body, #root { height: 100%; }
   position: absolute;
   left: 14px; top: 50%; transform: translateY(-50%);
   width: 14px; height: 14px; border-radius: 50%;
-  border: 1.5px solid #9CA3AF; background: #fff;
+  border: 1px solid #9CA3AF; background: #fff;
   display: grid; place-items: center;
   transition: all 0.15s ease;
 }
@@ -91,8 +91,9 @@ html, body, #root { height: 100%; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='white' stroke-width='2' viewBox='0 0 16 16'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M4 8l3 3 5-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-position: center; background-size: 10px 10px;
 }
-.card-label { font-size: 14px; font-weight: 600; color: #111827; }
-.card-description { font-size: 13px; color: #4B5563; line-height: 1.5; margin-bottom: 36px; max-width: 90%; }
+.card-label { font-size: 14px; font-weight: 500; color: #111827; }
+.card.selected .card-label { font-weight: 600; }
+.card-description { font-size: 13px; color: #4B5563; line-height: 1.5; margin-top: 16px; margin-bottom: 36px; max-width: 90%; }
 
 /* Normalized field cluster */
 .field { margin-bottom: 28px; }
@@ -106,9 +107,7 @@ html, body, #root { height: 100%; }
   border: 1px solid #E5E7EB; background: #F9FAFB; border-radius: 6px; font-size: 13px; color: #111827; padding: 4px 6px;
 }
 .message-toolbar button:hover { background: #F3F4F6; }
-.preview-btn {
-  margin-top: 8px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #111827; border-radius: 6px; font-size: 13px; padding: 6px 12px; align-self: flex-start;
-}
+.preview-btn { margin-top: 16px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #111827; border-radius: 6px; font-size: 13px; padding: 6px 12px; align-self: flex-start; }
 .preview-btn:hover { background: #F9FAFB; }
 .save-cluster { margin-top: 40px; }
 
@@ -137,6 +136,7 @@ html, body, #root { height: 100%; }
 .as-main { overflow: auto; padding: 16px 24px; }
 .as-page-header { padding: 8px 8px 16px; }
 .as-breadcrumbs { font-size: 12px; color: #94a3b8; margin-bottom: 2px; }
+.as-breadcrumbs { margin-bottom: 32px; }
 .as-h1 { font-size: 20px; font-weight: 700; margin: 0 0 4px; }
 .as-subtitle { font-size: 14px; color: #475569; margin: 0 0 16px; }
 .as-content { padding: 12px 8px 24px; }
