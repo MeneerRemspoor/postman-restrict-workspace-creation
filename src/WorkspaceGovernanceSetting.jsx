@@ -8,13 +8,14 @@ const messages = {
   optionAll: "All team members",
   optionAllHelp: "All team members can create organization-wide internal workspaces, except partners and guests.",
   optionRoles: "Specific roles or groups",
-  optionRolesHelp: "Only selected roles or groups can create organization-wide internal workspaces. Others must request approval when creating or changing visibility to organization-wide.",
   optionIT: "Via IT request only",
-  optionITHelp: "Members can’t create workspaces directly in Postman. Workspaces must be requested through your company’s IT process. Selected exception roles can still create workspaces in Postman and review visibility change requests.",
-  labelRolesGroups: "Roles or groups with creation and review permissions",
-  labelExceptionRoles: "Roles that can still create workspaces in Postman",
-  subtleRolesGroups: "Selected roles or groups can create and review organization-wide workspace changes.",
-  subtleExceptionRoles: "These roles can also review visibility change requests.",
+  descAll: "All team members can create organization-wide internal workspaces, except partners and guests.",
+  descRoles: "Only selected roles or groups can create organization-wide internal workspaces. Others request approval for creation or visibility changes to organization-wide.",
+  descIT: "Members can’t create workspaces directly in Postman. Requests go through your company’s IT process. Exception roles can still create in Postman and review visibility changes.",
+  labelRolesGroups: "Reviewers",
+  labelExceptionRoles: "Exception roles",
+  subtleRolesGroups: "These reviewers can create organization-wide workspaces and approve visibility changes.",
+  subtleExceptionRoles: "These roles can still create workspaces in Postman and review visibility changes.",
   messagePlaceholder: "To create a workspace, submit a request through your IT portal.",
   previewLabel: "Preview message",
   close: "Close",
@@ -31,29 +32,22 @@ const GovernanceLevels = {
   IT_REQUEST_ONLY: "IT_REQUEST_ONLY",
 };
 
-function CardRadio({ label, help, selected, onSelect, radioId, describedById, onKeyDown, tabIndex, radioRef }) {
+function TileRadio({ label, selected, onSelect, radioId, onKeyDown, tabIndex, radioRef }) {
   return (
     <button
       id={radioId}
       type="button"
       role="radio"
       aria-checked={selected}
-      aria-describedby={describedById}
       tabIndex={tabIndex}
       onKeyDown={onKeyDown}
       onClick={onSelect}
       ref={radioRef}
-      className={`text-left w-full rounded-lg border p-4 transition shadow-sm hover:bg-neutral-50 focus:outline-none focus:ring-2 focus:ring-neutral-300 ${selected ? "border-orange-500 ring-1 ring-orange-200" : "border-neutral-200"}`}
+      className={`relative text-left w-full rounded-lg border p-4 transition hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-neutral-300 ${selected ? "border-neutral-300" : "border-neutral-200"}`}
     >
-      <div className="flex items-start gap-3">
-        <span
-          className={`mt-1 inline-block h-4 w-4 rounded-full border ${selected ? "border-orange-600 bg-orange-600" : "border-neutral-400"}`}
-          aria-hidden="true"
-        />
-        <div>
-          <div className="text-[15px] font-medium">{label}</div>
-          <p id={describedById} className="text-xs text-neutral-600 mt-0.5">{help}</p>
-        </div>
+      <div className="flex items-center gap-3">
+        <span className={`inline-block h-4 w-1 rounded-full ${selected ? "bg-orange-600" : "bg-neutral-300"}`} aria-hidden="true" />
+        <div className="text-[15px] font-medium">{label}</div>
       </div>
     </button>
   );
@@ -155,8 +149,8 @@ export default function WorkspaceGovernanceSetting() {
     if (isInvalid) return;
     const cfg = {
       governanceLevel,
-      rolesOrGroups: governanceLevel === GovernanceLevels.SPECIFIC_ROLES ? rolesOrGroups : undefined,
-      itRequestMessage: governanceLevel === GovernanceLevels.IT_REQUEST_ONLY ? itRequestMessage : undefined,
+      reviewers: governanceLevel === GovernanceLevels.SPECIFIC_ROLES ? rolesOrGroups : undefined,
+      message: governanceLevel === GovernanceLevels.IT_REQUEST_ONLY ? itRequestMessage : undefined,
       exceptionRoles: governanceLevel === GovernanceLevels.IT_REQUEST_ONLY ? exceptionRoles : undefined,
     };
     track("governance_saved", {
@@ -172,8 +166,8 @@ export default function WorkspaceGovernanceSetting() {
   const convertMarkdownLinks = (text) => {
     const safe = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const withLinks = safe.replace(/\[([^\]]+)\]\((https?:\/\/[^\)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer" class="text-blue-600 underline">$1</a>');
-    const auto = withLinks.replace(/(https?:\\/\\/[^\s)]+)/g, '<a href="$1" target="_blank" rel="noreferrer" class="text-blue-600 underline">$1</a>');
-    return auto.replace(/\\n/g, "<br/>");
+    const auto = withLinks.replace(/(https?:\/\/[^\s)]+)/g, '<a href="$1" target="_blank" rel="noreferrer" class="text-blue-600 underline">$1</a>');
+    return auto.replace(/\n/g, "<br/>");
   };
 
   return (
@@ -189,46 +183,45 @@ export default function WorkspaceGovernanceSetting() {
           <section className="space-y-2">
             <label className="block text-sm font-medium">{t("sectionPeopleWhoCanCreate")}</label>
 
-            <div role="radiogroup" aria-label="Workspace governance" className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <CardRadio
-                label={t("optionAll")}
-                help={t("optionAllHelp")}
+            <div role="radiogroup" aria-label="Workspace governance" className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <TileRadio
+                label={"All team members"}
                 selected={governanceLevel === GovernanceLevels.ALL_MEMBERS}
                 onSelect={() => { setGovernanceLevel(GovernanceLevels.ALL_MEMBERS); track("governance_option_selected", { level: GovernanceLevels.ALL_MEMBERS }); }}
                 radioId="gov-all"
-                describedById="gov-all-help"
                 onKeyDown={onRadioKeyDown}
                 tabIndex={governanceLevel === GovernanceLevels.ALL_MEMBERS ? 0 : -1}
                 radioRef={radioRefs[0]}
               />
-              <CardRadio
+              <TileRadio
                 label={t("optionRoles")}
-                help={t("optionRolesHelp")}
                 selected={governanceLevel === GovernanceLevels.SPECIFIC_ROLES}
                 onSelect={() => { setGovernanceLevel(GovernanceLevels.SPECIFIC_ROLES); track("governance_option_selected", { level: GovernanceLevels.SPECIFIC_ROLES }); }}
                 radioId="gov-roles"
-                describedById="gov-roles-help"
                 onKeyDown={onRadioKeyDown}
                 tabIndex={governanceLevel === GovernanceLevels.SPECIFIC_ROLES ? 0 : -1}
                 radioRef={radioRefs[1]}
               />
-              <CardRadio
+              <TileRadio
                 label={t("optionIT")}
-                help={t("optionITHelp")}
                 selected={governanceLevel === GovernanceLevels.IT_REQUEST_ONLY}
                 onSelect={() => { setGovernanceLevel(GovernanceLevels.IT_REQUEST_ONLY); track("governance_option_selected", { level: GovernanceLevels.IT_REQUEST_ONLY }); }}
                 radioId="gov-it"
-                describedById="gov-it-help"
                 onKeyDown={onRadioKeyDown}
                 tabIndex={governanceLevel === GovernanceLevels.IT_REQUEST_ONLY ? 0 : -1}
                 radioRef={radioRefs[2]}
               />
             </div>
+            <div className="mt-6 text-sm text-neutral-700">
+              {governanceLevel === GovernanceLevels.ALL_MEMBERS && t("descAll")}
+              {governanceLevel === GovernanceLevels.SPECIFIC_ROLES && t("descRoles")}
+              {governanceLevel === GovernanceLevels.IT_REQUEST_ONLY && t("descIT")}
+            </div>
 
             {governanceLevel === GovernanceLevels.SPECIFIC_ROLES && (
-              <div ref={peopleBoxRef} className="mt-3 space-y-2 relative rounded-md border border-neutral-200 p-4">
+              <div ref={peopleBoxRef} className="mt-4 space-y-1 relative">
                 <label className="block text-sm font-medium">{t("labelRolesGroups")}</label>
-                <p className="text-xs text-neutral-600">{t("subtleRolesGroups")}</p>
+                <p className="text-xs text-neutral-600 mb-1">{t("subtleRolesGroups")}</p>
                 <div className={`w-full rounded-md border ${rolesRequiredError ? 'border-red-400' : 'border-neutral-300'} px-2 py-2`} onClick={() => setShowPeopleMenu((s) => !s)}>
                   <div className="flex flex-wrap gap-2">
                     {rolesOrGroups.map((p) => (
@@ -271,9 +264,10 @@ export default function WorkspaceGovernanceSetting() {
             )}
 
             {governanceLevel === GovernanceLevels.IT_REQUEST_ONLY && (
-              <div className="mt-3 space-y-4">
-                <div className="rounded-md border border-neutral-200 p-4 space-y-2">
-                  <label className="block text-sm font-medium">{t("previewLabel")}</label>
+              <div className="mt-5 space-y-4">
+                <div className="space-y-2">
+                  <label className="block text-sm font-medium">Message</label>
+                  <p className="text-xs text-neutral-600">Shown when members try to create a workspace in Postman.</p>
                   <textarea
                     className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-300"
                     rows={4}
@@ -290,9 +284,9 @@ export default function WorkspaceGovernanceSetting() {
                   </button>
                 </div>
 
-                <div ref={roleBoxRef} className="space-y-2 relative">
+                <div ref={roleBoxRef} className="space-y-1 relative">
                   <label className="block text-sm font-medium">{t("labelExceptionRoles")}</label>
-                  <p className="text-xs text-neutral-600">{t("subtleExceptionRoles")}</p>
+                  <p className="text-xs text-neutral-600 mb-1">{t("subtleExceptionRoles")}</p>
                   <div className="flex flex-wrap gap-2 pt-2 rounded-md border border-neutral-300 px-2 py-2" onClick={() => setShowRoleMenu((s) => !s)}>
                     {exceptionRoles.map((r) => (
                       <span key={r} className="inline-flex items-center gap-1 rounded-full bg-neutral-100 px-2 py-1 text-xs">
