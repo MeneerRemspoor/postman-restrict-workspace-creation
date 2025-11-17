@@ -174,65 +174,62 @@ export default function WorkspaceGovernanceSetting() {
   return (
     <AdminSettingsLayout title={t("title")} subtitle={t("subtitle")}>
       <div className="space-y-8 as-narrow">
-        <div className="pl-0 pr-0">
-          <p className="wg-helper">{t("helper")}</p>
-        </div>
         <main className="space-y-8">
           <section className="space-y-2">
-            <label className="block text-sm font-medium">{t("sectionPeopleWhoCanCreate")}</label>
+            <label className="block text-sm font-medium sr-only">{t("sectionPeopleWhoCanCreate")}</label>
 
-            <div role="radiogroup" aria-label="Workspace governance" className="wg-cards">
+            <div role="radiogroup" aria-label="Workspace governance" className="card-row">
               <button
                 type="button"
                 role="radio"
                 aria-checked={governanceLevel === GovernanceLevels.ALL_MEMBERS}
-                className={`wg-card ${governanceLevel === GovernanceLevels.ALL_MEMBERS ? 'selected' : ''}`}
+                className={`card ${governanceLevel === GovernanceLevels.ALL_MEMBERS ? 'selected' : ''}`}
                 onClick={() => { setGovernanceLevel(GovernanceLevels.ALL_MEMBERS); track("governance_option_selected", { level: GovernanceLevels.ALL_MEMBERS }); }}
                 onKeyDown={onRadioKeyDown}
                 tabIndex={governanceLevel === GovernanceLevels.ALL_MEMBERS ? 0 : -1}
                 id="gov-all"
                 ref={radioRefs[0]}
               >
-                <div className="wg-card-label">All team members</div>
+                <div className="card-label">All team members</div>
               </button>
               <button
                 type="button"
                 role="radio"
                 aria-checked={governanceLevel === GovernanceLevels.SPECIFIC_ROLES}
-                className={`wg-card ${governanceLevel === GovernanceLevels.SPECIFIC_ROLES ? 'selected' : ''}`}
+                className={`card ${governanceLevel === GovernanceLevels.SPECIFIC_ROLES ? 'selected' : ''}`}
                 onClick={() => { setGovernanceLevel(GovernanceLevels.SPECIFIC_ROLES); track("governance_option_selected", { level: GovernanceLevels.SPECIFIC_ROLES }); }}
                 onKeyDown={onRadioKeyDown}
                 tabIndex={governanceLevel === GovernanceLevels.SPECIFIC_ROLES ? 0 : -1}
                 id="gov-roles"
                 ref={radioRefs[1]}
               >
-                <div className="wg-card-label">{t("optionRoles")}</div>
+                <div className="card-label">{t("optionRoles")}</div>
               </button>
               <button
                 type="button"
                 role="radio"
                 aria-checked={governanceLevel === GovernanceLevels.IT_REQUEST_ONLY}
-                className={`wg-card ${governanceLevel === GovernanceLevels.IT_REQUEST_ONLY ? 'selected' : ''}`}
+                className={`card ${governanceLevel === GovernanceLevels.IT_REQUEST_ONLY ? 'selected' : ''}`}
                 onClick={() => { setGovernanceLevel(GovernanceLevels.IT_REQUEST_ONLY); track("governance_option_selected", { level: GovernanceLevels.IT_REQUEST_ONLY }); }}
                 onKeyDown={onRadioKeyDown}
                 tabIndex={governanceLevel === GovernanceLevels.IT_REQUEST_ONLY ? 0 : -1}
                 id="gov-it"
                 ref={radioRefs[2]}
               >
-                <div className="wg-card-label">{t("optionIT")}</div>
+                <div className="card-label">{t("optionIT")}</div>
               </button>
             </div>
-            <div className="wg-description">
+            <div className="card-description">
               {governanceLevel === GovernanceLevels.ALL_MEMBERS && t("descAll")}
               {governanceLevel === GovernanceLevels.SPECIFIC_ROLES && t("descRoles")}
               {governanceLevel === GovernanceLevels.IT_REQUEST_ONLY && t("descIT")}
             </div>
 
             {governanceLevel === GovernanceLevels.SPECIFIC_ROLES && (
-              <div ref={peopleBoxRef} className="wg-fields relative">
-                <div>
-                  <label className="wg-label">{t("labelRolesGroups")}</label>
-                  <p className="wg-help">{t("subtleRolesGroups")}</p>
+              <div ref={peopleBoxRef} className="relative">
+                <div className="field">
+                  <label className="field-label">{t("labelRolesGroups")}</label>
+                  <p className="field-helper">{t("subtleRolesGroups")}</p>
                 </div>
                 <div className={`w-full rounded-md border ${rolesRequiredError ? 'border-red-400' : 'border-neutral-300'} px-2 py-2`} onClick={() => setShowPeopleMenu((s) => !s)}>
                   <div className="flex flex-wrap gap-2">
@@ -276,11 +273,11 @@ export default function WorkspaceGovernanceSetting() {
             )}
 
             {governanceLevel === GovernanceLevels.IT_REQUEST_ONLY && (
-              <div className="wg-fields">
-                <div>
-                  <label className="wg-label">Message</label>
-                  <p className="wg-help">Shown when members try to create a workspace in Postman.</p>
-                  <div className="wg-richtext-toolbar">
+              <div>
+                <div className="field">
+                  <label className="field-label">Message</label>
+                  <p className="field-helper">Shown when members try to create a workspace in Postman.</p>
+                  <div className="message-toolbar">
                     <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n**bold**" : "**bold**"))}><strong>B</strong></button>
                     <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n*italic*" : "*italic*"))}><em>I</em></button>
                     <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? '\n[link](https://example.com)' : '[link](https://example.com)'))}>Link</button>
@@ -288,26 +285,24 @@ export default function WorkspaceGovernanceSetting() {
                     <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n`code`" : "`code`"))}>Code</button>
                   </div>
                   <textarea
-                    className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-300"
+                    className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-300 field"
                     rows={4}
                     value={itRequestMessage}
                     onChange={(e) => { setItRequestMessage(e.target.value); setTouched(true); }}
                     placeholder={t("messagePlaceholder")}
                     maxLength={1000}
                   />
-                  <div className="flex justify-end mt-2">
-                    <button
-                      className="text-sm font-medium rounded-md px-3 py-1 ring-1 ring-neutral-300 hover:bg-neutral-100"
-                      onClick={() => { setShowPreview(true); track("governance_preview_opened", {}); }}
-                    >
-                      {t("previewLabel")}
-                    </button>
-                  </div>
+                  <button
+                    className="preview-btn"
+                    onClick={() => { setShowPreview(true); track("governance_preview_opened", {}); }}
+                  >
+                    {t("previewLabel")}
+                  </button>
                 </div>
 
-                <div ref={roleBoxRef}>
-                  <label className="wg-label">{t("labelExceptionRoles")}</label>
-                  <p className="wg-help">{t("subtleExceptionRoles")}</p>
+                <div ref={roleBoxRef} className="field">
+                  <label className="field-label">{t("labelExceptionRoles")}</label>
+                  <p className="field-helper">{t("subtleExceptionRoles")}</p>
                   <div className="flex flex-wrap gap-2 pt-2 rounded-md border border-neutral-300 px-2 py-2" onClick={() => setShowRoleMenu((s) => !s)}>
                     {exceptionRoles.map((r) => (
                       <span key={r} className="inline-flex items-center gap-1 rounded-full bg-neutral-100 px-2 py-1 text-xs">
@@ -346,7 +341,7 @@ export default function WorkspaceGovernanceSetting() {
           </section>
 
           {isDirty && (
-            <div className="mt-6 flex items-center gap-3 pl-0">
+            <div className="save-cluster flex items-center gap-3 pl-0">
               <button
                 className={`rounded-md px-3 py-2 text-sm font-medium text-white ${isInvalid ? 'bg-neutral-300 cursor-not-allowed' : 'bg-orange-600 hover:bg-orange-700'}`}
                 onClick={onSave}

@@ -12,8 +12,8 @@ export default function AdminSettingsLayout({ title, subtitle, children }: { tit
           {title && (
             <header className="as-page-header">
               <div className="as-breadcrumbs">Team resources / Workspaces</div>
-              <h1 className="as-h1">{title}</h1>
-              {subtitle && <p className="as-subtitle">{subtitle}</p>}
+              <h1 className="page-title">{title}</h1>
+              {subtitle && <p className="page-desc">{subtitle}</p>}
             </header>
           )}
           <section className="as-content">
