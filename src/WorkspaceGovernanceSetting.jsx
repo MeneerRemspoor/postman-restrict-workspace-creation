@@ -173,7 +173,7 @@ export default function WorkspaceGovernanceSetting() {
 
   return (
     <AdminSettingsLayout title={t("title")} subtitle={t("subtitle")}>
-      <div className="space-y-8">
+      <div className="space-y-8 as-narrow">
         <div className="pl-0 pr-0">
           <p className="wg-helper">{t("helper")}</p>
         </div>
