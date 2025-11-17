@@ -285,7 +285,7 @@ export default function WorkspaceGovernanceSetting() {
                     <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n`code`" : "`code`"))}>Code</button>
                   </div>
                   <textarea
-                    className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-300 field"
+                    className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-300"
                     rows={4}
                     value={itRequestMessage}
                     onChange={(e) => { setItRequestMessage(e.target.value); setTouched(true); }}
