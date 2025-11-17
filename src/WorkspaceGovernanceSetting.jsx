@@ -226,7 +226,7 @@ export default function WorkspaceGovernanceSetting() {
             </div>
 
             {governanceLevel === GovernanceLevels.SPECIFIC_ROLES && (
-              <div ref={peopleBoxRef} className="relative mt-6">
+              <div ref={peopleBoxRef} className="relative mt-8">
                 <div className="field">
                   <label className="field-label">{t("labelRolesGroups")}</label>
                   <p className="field-helper">{t("subtleRolesGroups")}</p>
@@ -273,7 +273,7 @@ export default function WorkspaceGovernanceSetting() {
             )}
 
             {governanceLevel === GovernanceLevels.IT_REQUEST_ONLY && (
-              <div className="mt-6">
+              <div className="mt-8">
                 <div className="field">
                   <label className="field-label">Message</label>
                   <p className="field-helper">Shown when members try to create a workspace in Postman.</p>
