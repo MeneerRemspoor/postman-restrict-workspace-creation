@@ -14,7 +14,7 @@ const messages = {
   descIT: "Members can't create workspaces directly in Postman. Requests go through your company's IT process. Exception roles can still create in Postman and review visibility changes.",
   labelRolesGroups: "Allowed roles",
   labelExceptionRoles: "Exception roles",
-  subtleRolesGroups: "These roles can create and share workspaces with organization-wide visibility and approve visibility requests.",
+  subtleRolesGroups: "These roles can create and share workspaces with org-wide visibility and approve visibility requests.",
   subtleExceptionRoles: "These roles can still create workspaces in Postman and review visibility changes.",
   messagePlaceholder: "To create a workspace, submit a request through your IT portal.",
   previewLabel: "Preview message",
