@@ -10,7 +10,7 @@ const messages = {
   optionRoles: "Limited restrictions",
   optionIT: "Fully restricted",
   descAll: "All members can create and share Internal workspaces, except partners and guests. Creating Partner or Public workspaces may require approval.",
-  descRoles: "All members can create Internal workspaces. Only specific roles can share workspaces across the organization. Others must request approval. Partner and Public workspaces may also require approval.",
+  descRoles: "All members can create Internal workspaces. Only specific roles can share workspaces across the organization. Others must request approval. Partner and Public workspaces may require approval.",
   descIT: "Only specific roles can create workspaces in Postman directly. Others must use your company's IT portal. Sharing workspaces org-wide requires approval from those roles.",
   labelRolesGroups: "Trusted roles",
   labelExceptionRoles: "Trusted roles",
@@ -310,27 +310,29 @@ export default function WorkspaceGovernanceSetting() {
                 <div className="field">
                   <label className="field-label">Custom message</label>
                   <p className="field-helper">This message appears when someone tries to create a workspace in Postman.</p>
-                  <div className="message-toolbar">
-                    <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n**bold**" : "**bold**"))}><strong>B</strong></button>
-                    <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n*italic*" : "*italic*"))}><em>I</em></button>
-                    <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? '\n[link](https://example.com)' : '[link](https://example.com)'))}>Link</button>
-                    <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n- item" : "- item"))}>List</button>
-                    <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n`code`" : "`code`"))}>Code</button>
+                  <div style={{ backgroundColor: '#F9F9F9', padding: '16px', borderRadius: '8px' }}>
+                    <div className="message-toolbar">
+                      <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n**bold**" : "**bold**"))}><strong>B</strong></button>
+                      <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n*italic*" : "*italic*"))}><em>I</em></button>
+                      <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? '\n[link](https://example.com)' : '[link](https://example.com)'))}>Link</button>
+                      <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n- item" : "- item"))}>List</button>
+                      <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n`code`" : "`code`"))}>Code</button>
+                    </div>
+                    <textarea
+                      className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-300"
+                      rows={4}
+                      value={itRequestMessage}
+                      onChange={(e) => { setItRequestMessage(e.target.value); setTouched(true); }}
+                      placeholder={t("messagePlaceholder")}
+                      maxLength={1000}
+                    />
+                    <button
+                      className="preview-btn"
+                      onClick={() => { setShowPreview(true); track("governance_preview_opened", {}); }}
+                    >
+                      {t("previewButton")}
+                    </button>
                   </div>
-                  <textarea
-                    className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-300"
-                    rows={4}
-                    value={itRequestMessage}
-                    onChange={(e) => { setItRequestMessage(e.target.value); setTouched(true); }}
-                    placeholder={t("messagePlaceholder")}
-                    maxLength={1000}
-                  />
-                  <button
-                    className="preview-btn"
-                    onClick={() => { setShowPreview(true); track("governance_preview_opened", {}); }}
-                  >
-                    {t("previewButton")}
-                  </button>
                 </div>
               </div>
             )}
