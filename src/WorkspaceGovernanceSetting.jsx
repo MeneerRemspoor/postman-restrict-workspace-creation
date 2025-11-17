@@ -4,13 +4,12 @@ import AdminSettingsLayout from "./components/AdminSettingsLayout.tsx";
 const messages = {
   title: "Workspace governance",
   subtitle: "Control how workspaces are created and shared in your organization.",
-  helper: "Choose who can create organization-wide internal workspaces and how visibility changes are governed.",
-  sectionPeopleWhoCanCreate: "People who can create workspaces:",
-  optionAll: "All team members",
-  optionAllHelp: "All team members can create organization-wide internal workspaces, except partners and guests.",
-  optionRoles: "Only specific people",
-  optionIT: "Only via IT request",
-  descAll: "All team members can create organization-wide internal workspaces, except partners and guests.",
+  sectionPeopleWhoCanCreate: "Workspace governance level",
+  optionAll: "No restrictions",
+  optionAllHelp: "All organization members can create workspaces, except partners and guests. Approvals may still apply for Partner or Public workspaces.",
+  optionRoles: "Limited restrictions",
+  optionIT: "Fully restricted",
+  descAll: "All organization members can create workspaces, excluding partners and guests. Partner and Public workspaces may require approval.",
   descRoles: "Only selected roles or groups can create organization-wide internal workspaces. Others request approval for creation or visibility changes to organization-wide.",
   descIT: "Members can’t create workspaces directly in Postman. Requests go through your company’s IT process. Exception roles can still create in Postman and review visibility changes.",
   labelRolesGroups: "Selected roles",
@@ -59,14 +58,9 @@ export default function WorkspaceGovernanceSetting() {
     { category: "Team", roles: ["Developer", "Community Manager", "API Network Manager", "Partner Manager", "API Governance Manager", "AI Reviewer"] },
     { category: "Admin", roles: ["Admin", "Billing", "Super Admin"] },
   ];
-  const peopleSuggestions = [
-    "team-admins@example.com",
-    "api-governance@example.com",
-    "platform-leads@example.com",
-  ];
 
   const [governanceLevel, setGovernanceLevel] = useState(GovernanceLevels.ALL_MEMBERS);
-  const [rolesOrGroups, setRolesOrGroups] = useState(["team-admins@example.com"]);
+  const [rolesOrGroups, setRolesOrGroups] = useState(["Admin"]);
   const [itRequestMessage, setItRequestMessage] = useState(t("messagePlaceholder"));
   const [exceptionRoles, setExceptionRoles] = useState(["Admin"]);
 
@@ -83,19 +77,18 @@ export default function WorkspaceGovernanceSetting() {
     return () => document.removeEventListener("mousedown", handleOutside);
   }, [showRoleMenu]);
 
-  const [peopleInput, setPeopleInput] = useState("");
-  const [showPeopleMenu, setShowPeopleMenu] = useState(false);
-  const peopleBoxRef = useRef(null);
+  const [showReviewersMenu, setShowReviewersMenu] = useState(false);
+  const reviewersBoxRef = useRef(null);
   useEffect(() => {
-    if (!showPeopleMenu) return;
+    if (!showReviewersMenu) return;
     const handleOutside = (e) => {
-      if (peopleBoxRef.current && !peopleBoxRef.current.contains(e.target)) {
-        setShowPeopleMenu(false);
+      if (reviewersBoxRef.current && !reviewersBoxRef.current.contains(e.target)) {
+        setShowReviewersMenu(false);
       }
     };
     document.addEventListener("mousedown", handleOutside);
     return () => document.removeEventListener("mousedown", handleOutside);
-  }, [showPeopleMenu]);
+  }, [showReviewersMenu]);
 
   const [showPreview, setShowPreview] = useState(false);
   const [touched, setTouched] = useState(false);
@@ -118,14 +111,11 @@ export default function WorkspaceGovernanceSetting() {
     if (role === "Developer") return;
     setExceptionRoles((prev) => (prev.includes(role) ? prev.filter((r) => r !== role) : [...prev, role]));
   };
-  const addPerson = () => {
-    const v = peopleInput.trim();
-    if (!v) return;
-    if (!rolesOrGroups.includes(v)) setRolesOrGroups((p) => [...p, v]);
-    setPeopleInput("");
-    setShowPeopleMenu(false);
+  const toggleReviewerRole = (role) => {
+    if (role === "Developer") return;
+    setRolesOrGroups((prev) => (prev.includes(role) ? prev.filter((r) => r !== role) : [...prev, role]));
+    setTouched(true);
   };
-  const removePerson = (v) => setRolesOrGroups((p) => p.filter((x) => x !== v));
 
   const rolesRequiredError =
     governanceLevel === GovernanceLevels.SPECIFIC_ROLES && touched && rolesOrGroups.length === 0
@@ -135,7 +125,7 @@ export default function WorkspaceGovernanceSetting() {
 
   const initialConfig = {
     governanceLevel: GovernanceLevels.ALL_MEMBERS,
-    rolesOrGroups: ["team-admins@example.com"],
+    rolesOrGroups: ["Admin"],
     itRequestMessage: t("messagePlaceholder"),
     exceptionRoles: ["Admin"],
   };
@@ -176,7 +166,7 @@ export default function WorkspaceGovernanceSetting() {
       <div className="space-y-8 as-narrow">
         <main className="space-y-8">
           <section className="space-y-2">
-            <label className="section-label">Who can create workspaces?</label>
+            <label className="section-label">{t("sectionPeopleWhoCanCreate")}</label>
 
             <div role="radiogroup" aria-label="Workspace governance" className="card-row">
               <button
@@ -190,7 +180,7 @@ export default function WorkspaceGovernanceSetting() {
                 id="gov-all"
                 ref={radioRefs[0]}
               >
-                <div className="card-label">All team members</div>
+                <div className="card-label">{t("optionAll")}</div>
               </button>
               <button
                 type="button"
@@ -226,49 +216,46 @@ export default function WorkspaceGovernanceSetting() {
             </div>
 
             {governanceLevel === GovernanceLevels.SPECIFIC_ROLES && (
-              <div ref={peopleBoxRef} className="relative mt-8">
+              <div ref={reviewersBoxRef} className="relative mt-8">
                 <div className="field">
                   <label className="field-label">{t("labelRolesGroups")}</label>
                   <p className="field-helper">{t("subtleRolesGroups")}</p>
-                  <div className={`w-full rounded-md border ${rolesRequiredError ? 'border-red-400 ring-2 ring-red-200' : showPeopleMenu ? 'border-blue-500 ring-2 ring-blue-200' : 'border-neutral-300'} px-3 py-2 min-h-[42px] flex flex-wrap gap-2 items-center cursor-text bg-white`} onClick={() => setShowPeopleMenu((s) => !s)}>
+                  <div className={`w-full rounded-md border ${rolesRequiredError ? 'border-red-400 ring-2 ring-red-200' : showReviewersMenu ? 'border-blue-500 ring-2 ring-blue-200' : 'border-neutral-300'} px-3 py-2 min-h-[42px] flex flex-wrap gap-2 items-center cursor-text bg-white`} onClick={() => setShowReviewersMenu((s) => !s)}>
                     {rolesOrGroups.length === 0 ? (
-                      <span className="text-sm text-neutral-400">Search for people or groups</span>
+                      <span className="text-sm text-neutral-400">Search for roles</span>
                     ) : (
-                      rolesOrGroups.map((p) => (
-                        <span key={p} className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-2.5 py-1 text-xs font-medium text-blue-700">
-                          {p}
-                          <button aria-label={`Remove ${p}`} onClick={(e) => { e.stopPropagation(); removePerson(p); }} className="text-blue-500 hover:text-blue-700 leading-none">×</button>
+                      rolesOrGroups.map((r) => (
+                        <span key={r} className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-2.5 py-1 text-xs font-medium text-blue-700">
+                          {r}
+                          <button aria-label={`Remove ${r}`} onClick={(e) => { e.stopPropagation(); toggleReviewerRole(r); }} className="text-blue-500 hover:text-blue-700 leading-none">×</button>
                         </span>
                       ))
                     )}
-                    <input
-                      className="flex-1 min-w-[12rem] outline-none text-sm bg-transparent"
-                      placeholder=""
-                      value={peopleInput}
-                      onChange={(e) => setPeopleInput(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter') { e.preventDefault(); addPerson(); setTouched(true); }
-                      }}
-                      onFocus={() => setShowPeopleMenu(true)}
-                    />
                   </div>
                   {rolesRequiredError && <p className="text-xs text-red-600 mt-1">{rolesRequiredError}</p>}
-                  {showPeopleMenu && (
-                    <div className="absolute z-20 mt-2 w-full max-w-xl rounded-lg border border-neutral-200 bg-white shadow-lg">
-                      {peopleSuggestions.map((s) => (
-                        <button
-                          key={s}
-                          className="block w-full text-left px-4 py-2.5 text-sm hover:bg-neutral-50 first:rounded-t-lg last:rounded-b-lg"
-                          onClick={() => {
-                            if (!rolesOrGroups.includes(s)) setRolesOrGroups((p) => [...p, s]);
-                            setShowPeopleMenu(false);
-                            setPeopleInput("");
-                            setTouched(true);
-                          }}
-                        >
-                          {s}
-                        </button>
-                      ))}
+                  {showReviewersMenu && (
+                    <div className="absolute z-20 mt-2 w-full max-w-md rounded-lg border border-neutral-200 bg-white p-4 shadow-lg">
+                      <div className="grid grid-cols-2 gap-6 role-dropdown">
+                        {allRoles.map(({ category, roles }) => (
+                          <div key={category} className="text-left">
+                            <div className="mb-3 text-xs font-semibold text-neutral-500 uppercase tracking-wide text-left">{category}</div>
+                            <div className="space-y-2">
+                              {roles.map((role) => (
+                                <label key={role} className={`cursor-pointer ${role === 'Developer' ? 'opacity-50 cursor-not-allowed' : 'hover:bg-neutral-50 -mx-1 px-1 py-1 rounded'}`}>
+                                  <input
+                                    type="checkbox"
+                                    disabled={role === 'Developer'}
+                                    checked={rolesOrGroups.includes(role)}
+                                    onChange={() => { toggleReviewerRole(role); }}
+                                    className="rounded border-neutral-300 text-blue-600 focus:ring-blue-500"
+                                  />
+                                  <span className="text-sm text-neutral-700">{role}</span>
+                                </label>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   )}
                 </div>
