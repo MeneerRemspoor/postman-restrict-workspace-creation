@@ -66,29 +66,32 @@ html, body, #root { height: 100%; }
 .page-desc { font-size: 14px; color: var(--content-secondary); margin-bottom: 32px; max-width: 75ch; }
 
 /* Card selector row */
-.card-row { display: flex; gap: 32px; align-items: center; margin-bottom: 12px; }
+.card-row { display: flex; gap: 12px; align-items: stretch; margin-bottom: 12px; }
 .card {
   position: relative;
+  flex: 1;
   display: flex;
   align-items: center;
   gap: 8px;
   justify-content: flex-start;
-  border: none;
-  border-radius: 0;
-  padding: 0 0 0 24px;
-  background: transparent;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 12px 16px 12px 36px;
+  background: #fff;
   cursor: pointer;
-  transition: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
 }
+.card:hover { background: #F9FAFB; }
 .card::before {
   content: "";
   position: absolute;
-  left: 0; top: 50%; transform: translateY(-50%);
+  left: 14px; top: 50%; transform: translateY(-50%);
   width: 14px; height: 14px; border-radius: 50%;
   border: 1px solid #9CA3AF; background: #fff;
   display: grid; place-items: center;
   transition: all 0.15s ease;
 }
+.card.selected { border-color: #2563EB; background: #F9FBFF; }
 .card.selected::before {
   border-color: #2563EB; background: #2563EB;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='white' stroke-width='2' viewBox='0 0 16 16'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M4 8l3 3 5-6'/%3E%3C/svg%3E");
