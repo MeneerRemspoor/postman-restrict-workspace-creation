@@ -266,8 +266,8 @@ export default function WorkspaceGovernanceSetting() {
             {governanceLevel === GovernanceLevels.IT_REQUEST_ONLY && (
               <div className="mt-8">
                 <div className="field">
-                  <label className="field-label">Message</label>
-                  <p className="field-helper">Shown when members try to create a workspace in Postman.</p>
+                  <label className="field-label">Custom message</label>
+                  <p className="field-helper">This message is shown when members try to create a workspace in Postman.</p>
                   <div className="message-toolbar">
                     <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n**bold**" : "**bold**"))}><strong>B</strong></button>
                     <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n*italic*" : "*italic*"))}><em>I</em></button>
