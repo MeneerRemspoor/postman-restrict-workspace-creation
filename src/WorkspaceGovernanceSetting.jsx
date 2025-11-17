@@ -338,20 +338,22 @@ export default function WorkspaceGovernanceSetting() {
             )}
           </section>
 
-          {isDirty && (
-            <div className="save-cluster flex items-center gap-3 pl-0">
-              <button
-                className={`rounded-md px-3 py-2 text-sm font-medium text-white ${isInvalid ? 'bg-neutral-300 cursor-not-allowed' : 'bg-orange-600 hover:bg-orange-700'}`}
-                onClick={onSave}
-                disabled={isInvalid}
-              >
-                {t("save")}
-              </button>
-              <button className="rounded-md px-3 py-2 text-sm font-medium ring-1 ring-neutral-300 hover:bg-neutral-100" onClick={onCancel}>
-                {t("cancel")}
-              </button>
-            </div>
-          )}
+          <div className="save-cluster flex items-center gap-3 pl-0">
+            <button
+              className={`rounded-md px-3 py-2 text-sm font-medium text-white ${!isDirty || isInvalid ? 'bg-neutral-300 cursor-not-allowed' : 'bg-orange-600 hover:bg-orange-700'}`}
+              onClick={onSave}
+              disabled={!isDirty || isInvalid}
+            >
+              {t("save")}
+            </button>
+            <button 
+              className={`rounded-md px-3 py-2 text-sm font-medium ring-1 ring-neutral-300 ${!isDirty ? 'cursor-not-allowed opacity-50' : 'hover:bg-neutral-100'}`}
+              onClick={onCancel}
+              disabled={!isDirty}
+            >
+              {t("cancel")}
+            </button>
+          </div>
         </main>
       </div>
 
