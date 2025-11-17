@@ -172,56 +172,70 @@ export default function WorkspaceGovernanceSetting() {
 
   return (
     <div className="min-h-screen w-full bg-white text-neutral-900 antialiased">
-      <div className="mx-auto max-w-4xl pl-0 pr-12 py-10 space-y-8">
-        <header className="space-y-1 pl-6">
-          <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
-          <p className="text-sm text-neutral-600">{t("subtitle")}</p>
-          <p className="text-xs text-neutral-600">{t("helper")}</p>
+      <div className="mx-auto max-w-4xl pl-0 pr-12 py-10 space-y-6">
+        <header className="pl-6">
+          <h1 className="wg-title">{t("title")}</h1>
+          <p className="wg-subtitle">{t("subtitle")}</p>
+          <p className="wg-helper">{t("helper")}</p>
         </header>
 
         <main className="pl-6 pr-6 space-y-8">
           <section className="space-y-2">
             <label className="block text-sm font-medium">{t("sectionPeopleWhoCanCreate")}</label>
 
-            <div role="radiogroup" aria-label="Workspace governance" className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <TileRadio
-                label={"All team members"}
-                selected={governanceLevel === GovernanceLevels.ALL_MEMBERS}
-                onSelect={() => { setGovernanceLevel(GovernanceLevels.ALL_MEMBERS); track("governance_option_selected", { level: GovernanceLevels.ALL_MEMBERS }); }}
-                radioId="gov-all"
+            <div role="radiogroup" aria-label="Workspace governance" className="wg-cards">
+              <button
+                type="button"
+                role="radio"
+                aria-checked={governanceLevel === GovernanceLevels.ALL_MEMBERS}
+                className={`wg-card ${governanceLevel === GovernanceLevels.ALL_MEMBERS ? 'selected' : ''}`}
+                onClick={() => { setGovernanceLevel(GovernanceLevels.ALL_MEMBERS); track("governance_option_selected", { level: GovernanceLevels.ALL_MEMBERS }); }}
                 onKeyDown={onRadioKeyDown}
                 tabIndex={governanceLevel === GovernanceLevels.ALL_MEMBERS ? 0 : -1}
-                radioRef={radioRefs[0]}
-              />
-              <TileRadio
-                label={t("optionRoles")}
-                selected={governanceLevel === GovernanceLevels.SPECIFIC_ROLES}
-                onSelect={() => { setGovernanceLevel(GovernanceLevels.SPECIFIC_ROLES); track("governance_option_selected", { level: GovernanceLevels.SPECIFIC_ROLES }); }}
-                radioId="gov-roles"
+                id="gov-all"
+                ref={radioRefs[0]}
+              >
+                <div className="wg-card-label">All team members</div>
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={governanceLevel === GovernanceLevels.SPECIFIC_ROLES}
+                className={`wg-card ${governanceLevel === GovernanceLevels.SPECIFIC_ROLES ? 'selected' : ''}`}
+                onClick={() => { setGovernanceLevel(GovernanceLevels.SPECIFIC_ROLES); track("governance_option_selected", { level: GovernanceLevels.SPECIFIC_ROLES }); }}
                 onKeyDown={onRadioKeyDown}
                 tabIndex={governanceLevel === GovernanceLevels.SPECIFIC_ROLES ? 0 : -1}
-                radioRef={radioRefs[1]}
-              />
-              <TileRadio
-                label={t("optionIT")}
-                selected={governanceLevel === GovernanceLevels.IT_REQUEST_ONLY}
-                onSelect={() => { setGovernanceLevel(GovernanceLevels.IT_REQUEST_ONLY); track("governance_option_selected", { level: GovernanceLevels.IT_REQUEST_ONLY }); }}
-                radioId="gov-it"
+                id="gov-roles"
+                ref={radioRefs[1]}
+              >
+                <div className="wg-card-label">{t("optionRoles")}</div>
+              </button>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={governanceLevel === GovernanceLevels.IT_REQUEST_ONLY}
+                className={`wg-card ${governanceLevel === GovernanceLevels.IT_REQUEST_ONLY ? 'selected' : ''}`}
+                onClick={() => { setGovernanceLevel(GovernanceLevels.IT_REQUEST_ONLY); track("governance_option_selected", { level: GovernanceLevels.IT_REQUEST_ONLY }); }}
                 onKeyDown={onRadioKeyDown}
                 tabIndex={governanceLevel === GovernanceLevels.IT_REQUEST_ONLY ? 0 : -1}
-                radioRef={radioRefs[2]}
-              />
+                id="gov-it"
+                ref={radioRefs[2]}
+              >
+                <div className="wg-card-label">{t("optionIT")}</div>
+              </button>
             </div>
-            <div className="mt-6 text-sm text-neutral-700">
+            <div className="wg-description">
               {governanceLevel === GovernanceLevels.ALL_MEMBERS && t("descAll")}
               {governanceLevel === GovernanceLevels.SPECIFIC_ROLES && t("descRoles")}
               {governanceLevel === GovernanceLevels.IT_REQUEST_ONLY && t("descIT")}
             </div>
 
             {governanceLevel === GovernanceLevels.SPECIFIC_ROLES && (
-              <div ref={peopleBoxRef} className="mt-4 space-y-1 relative">
-                <label className="block text-sm font-medium">{t("labelRolesGroups")}</label>
-                <p className="text-xs text-neutral-600 mb-1">{t("subtleRolesGroups")}</p>
+              <div ref={peopleBoxRef} className="wg-fields relative">
+                <div>
+                  <label className="wg-label">{t("labelRolesGroups")}</label>
+                  <p className="wg-help">{t("subtleRolesGroups")}</p>
+                </div>
                 <div className={`w-full rounded-md border ${rolesRequiredError ? 'border-red-400' : 'border-neutral-300'} px-2 py-2`} onClick={() => setShowPeopleMenu((s) => !s)}>
                   <div className="flex flex-wrap gap-2">
                     {rolesOrGroups.map((p) => (
@@ -264,10 +278,17 @@ export default function WorkspaceGovernanceSetting() {
             )}
 
             {governanceLevel === GovernanceLevels.IT_REQUEST_ONLY && (
-              <div className="mt-5 space-y-4">
-                <div className="space-y-2">
-                  <label className="block text-sm font-medium">Message</label>
-                  <p className="text-xs text-neutral-600">Shown when members try to create a workspace in Postman.</p>
+              <div className="wg-fields">
+                <div>
+                  <label className="wg-label">Message</label>
+                  <p className="wg-help">Shown when members try to create a workspace in Postman.</p>
+                  <div className="flex items-center gap-2 mb-2">
+                    <button className="text-xs px-2 py-1 rounded border border-neutral-300 hover:bg-neutral-50" onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n**bold**" : "**bold**"))}><strong>B</strong></button>
+                    <button className="text-xs px-2 py-1 rounded border border-neutral-300 hover:bg-neutral-50" onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n*italic*" : "*italic*"))}><em>I</em></button>
+                    <button className="text-xs px-2 py-1 rounded border border-neutral-300 hover:bg-neutral-50" onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? '\n[link](https://example.com)' : '[link](https://example.com)'))}>Link</button>
+                    <button className="text-xs px-2 py-1 rounded border border-neutral-300 hover:bg-neutral-50" onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n- item" : "- item"))}>List</button>
+                    <button className="text-xs px-2 py-1 rounded border border-neutral-300 hover:bg-neutral-50" onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n`code`" : "`code`"))}>Code</button>
+                  </div>
                   <textarea
                     className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-300"
                     rows={4}
@@ -276,17 +297,19 @@ export default function WorkspaceGovernanceSetting() {
                     placeholder={t("messagePlaceholder")}
                     maxLength={1000}
                   />
-                  <button
-                    className="text-sm font-medium rounded-md px-3 py-1 ring-1 ring-neutral-300 hover:bg-neutral-100 w-fit"
-                    onClick={() => { setShowPreview(true); track("governance_preview_opened", {}); }}
-                  >
-                    {t("previewLabel")}
-                  </button>
+                  <div className="flex justify-end mt-2">
+                    <button
+                      className="text-sm font-medium rounded-md px-3 py-1 ring-1 ring-neutral-300 hover:bg-neutral-100"
+                      onClick={() => { setShowPreview(true); track("governance_preview_opened", {}); }}
+                    >
+                      {t("previewLabel")}
+                    </button>
+                  </div>
                 </div>
 
-                <div ref={roleBoxRef} className="space-y-1 relative">
-                  <label className="block text-sm font-medium">{t("labelExceptionRoles")}</label>
-                  <p className="text-xs text-neutral-600 mb-1">{t("subtleExceptionRoles")}</p>
+                <div ref={roleBoxRef}>
+                  <label className="wg-label">{t("labelExceptionRoles")}</label>
+                  <p className="wg-help">{t("subtleExceptionRoles")}</p>
                   <div className="flex flex-wrap gap-2 pt-2 rounded-md border border-neutral-300 px-2 py-2" onClick={() => setShowRoleMenu((s) => !s)}>
                     {exceptionRoles.map((r) => (
                       <span key={r} className="inline-flex items-center gap-1 rounded-full bg-neutral-100 px-2 py-1 text-xs">
@@ -325,7 +348,7 @@ export default function WorkspaceGovernanceSetting() {
           </section>
 
           {isDirty && (
-            <div className="pt-4 flex items-center gap-3 pl-0">
+            <div className="mt-6 flex items-center gap-3 pl-0">
               <button
                 className={`rounded-md px-3 py-2 text-sm font-medium text-white ${isInvalid ? 'bg-neutral-300 cursor-not-allowed' : 'bg-orange-600 hover:bg-orange-700'}`}
                 onClick={onSave}
