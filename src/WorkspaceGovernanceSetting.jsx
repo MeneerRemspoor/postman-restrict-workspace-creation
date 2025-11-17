@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import AdminSettingsLayout from "./components/AdminSettingsLayout.tsx";
 
 const messages = {
   title: "Workspace governance",
@@ -171,15 +172,12 @@ export default function WorkspaceGovernanceSetting() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-white text-neutral-900 antialiased">
-      <div className="mx-auto max-w-4xl pl-0 pr-12 py-10 space-y-6">
-        <header className="pl-6">
-          <h1 className="wg-title">{t("title")}</h1>
-          <p className="wg-subtitle">{t("subtitle")}</p>
+    <AdminSettingsLayout title={t("title")} subtitle={t("subtitle")}>
+      <div className="space-y-8">
+        <div className="pl-0 pr-0">
           <p className="wg-helper">{t("helper")}</p>
-        </header>
-
-        <main className="pl-6 pr-6 space-y-8">
+        </div>
+        <main className="space-y-8">
           <section className="space-y-2">
             <label className="block text-sm font-medium">{t("sectionPeopleWhoCanCreate")}</label>
 
@@ -383,7 +381,7 @@ export default function WorkspaceGovernanceSetting() {
           </div>
         </div>
       )}
-    </div>
+    </AdminSettingsLayout>
   );
 }
 
