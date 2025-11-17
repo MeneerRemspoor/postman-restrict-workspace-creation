@@ -8,7 +8,7 @@ const messages = {
   sectionPeopleWhoCanCreate: "People who can create workspaces:",
   optionAll: "All team members",
   optionAllHelp: "All team members can create organization-wide internal workspaces, except partners and guests.",
-  optionRoles: "Only specific roles or groups",
+  optionRoles: "Only specific people",
   optionIT: "Only via IT request",
   descAll: "All team members can create organization-wide internal workspaces, except partners and guests.",
   descRoles: "Only selected roles or groups can create organization-wide internal workspaces. Others request approval for creation or visibility changes to organization-wide.",
@@ -176,7 +176,7 @@ export default function WorkspaceGovernanceSetting() {
       <div className="space-y-8 as-narrow">
         <main className="space-y-8">
           <section className="space-y-2">
-            <label className="block text-sm font-medium sr-only">{t("sectionPeopleWhoCanCreate")}</label>
+            <label className="section-label">Who can create workspaces?</label>
 
             <div role="radiogroup" aria-label="Workspace governance" className="card-row">
               <button
