@@ -317,20 +317,25 @@ export default function WorkspaceGovernanceSetting() {
                     <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n- item" : "- item"))}>List</button>
                     <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n`code`" : "`code`"))}>Code</button>
                   </div>
-                  <textarea
-                    className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-300"
-                    rows={4}
-                    value={itRequestMessage}
-                    onChange={(e) => { setItRequestMessage(e.target.value); setTouched(true); }}
-                    placeholder={t("messagePlaceholder")}
-                    maxLength={1000}
-                  />
-                  <button
-                    className="preview-btn"
-                    onClick={() => { setShowPreview(true); track("governance_preview_opened", {}); }}
-                  >
-                    {t("previewButton")}
-                  </button>
+                  <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+                    <textarea
+                      style={{ width: '75%' }}
+                      className="rounded-md border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-300"
+                      rows={4}
+                      value={itRequestMessage}
+                      onChange={(e) => { setItRequestMessage(e.target.value); setTouched(true); }}
+                      placeholder={t("messagePlaceholder")}
+                      maxLength={1000}
+                    />
+                    <div style={{ width: '25%', display: 'flex', justifyContent: 'flex-end' }}>
+                      <button
+                        className="preview-btn"
+                        onClick={() => { setShowPreview(true); track("governance_preview_opened", {}); }}
+                      >
+                        {t("previewButton")}
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             )}
