@@ -134,7 +134,7 @@ html, body, #root { height: 100%; }
 .as-nav-item.is-active a { background: #f1f5f9; }
 .as-nav-section { margin-top: 8px; font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: .02em; }
 .as-main { overflow: auto; padding: 16px 24px; }
-.as-page-header { padding: 8px 8px 32px; }
+.as-page-header { padding: 8px 8px 0; }
 .as-breadcrumbs { font-size: 12px; color: #94a3b8; margin-bottom: 2px; }
 .as-breadcrumbs { margin-bottom: 32px; }
 .as-h1 { font-size: 20px; font-weight: 700; margin: 0 0 4px; }
