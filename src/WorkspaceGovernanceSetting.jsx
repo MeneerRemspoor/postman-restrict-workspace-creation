@@ -9,7 +9,7 @@ const messages = {
   optionAllHelp: "All organization members can create workspaces, except partners and guests. Approvals may still apply for Partner or Public workspaces.",
   optionRoles: "Limited restrictions",
   optionIT: "Fully restricted",
-  descAll: "All organization members can create and share workspaces, except partners and guests. Creating Partner or Public workspaces may require approval.",
+  descAll: "All organization members can create and share Internal workspaces, except partners and guests. Creating Partner or Public workspaces may require approval.",
   descRoles: "Only selected roles or groups can create organization-wide internal workspaces. Others request approval for creation or visibility changes to organization-wide.",
   descIT: "Members can’t create workspaces directly in Postman. Requests go through your company’s IT process. Exception roles can still create in Postman and review visibility changes.",
   labelRolesGroups: "Selected roles",
