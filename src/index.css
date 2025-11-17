@@ -103,8 +103,8 @@ html, body, #root { height: 100%; }
 
 /* Normalized field cluster */
 .field { margin-bottom: 28px; }
-.field-label { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--content-secondary); margin-bottom: 4px; }
-.field-helper { font-size: 11px; line-height: 16px; color: var(--content-secondary); margin-bottom: 8px; }
+.field-label { font-size: 14px; line-height: 16px; font-weight: 600; color: var(--content-secondary); margin-bottom: 4px; }
+.field-helper { font-size: 13px; line-height: 16px; color: var(--content-secondary); margin-bottom: 8px; }
 .field input, .field textarea {
   font-size: 14px; border: 1px solid #D1D5DB; border-radius: 8px; padding: 10px 12px; width: 100%;
 }
@@ -118,6 +118,9 @@ html, body, #root { height: 100%; }
 .save-cluster { margin-top: 40px; }
 
 /* Admin settings shell */
+
+/* Section label above card row */
+.section-label { font-size: 14px; font-weight: 600; color: var(--content-secondary); margin-bottom: 8px; }
 .as-shell { display: flex; flex-direction: column; height: 100vh; background: #fff; color: #0f172a; }
 .app-header { position: sticky; top: 0; z-index: 100; display: grid; grid-template-columns: 40px 140px minmax(0,1fr) 420px auto; align-items: center; gap: 12px; height: 56px; padding: 0 16px; background: #ffffff; border-bottom: 1px solid #e5e7eb; }
 .ah-icon { background: none; border: 0; font-size: 16px; cursor: pointer; color: #475569; }
