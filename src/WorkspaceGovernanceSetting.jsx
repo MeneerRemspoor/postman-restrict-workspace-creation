@@ -18,6 +18,7 @@ const messages = {
   subtleExceptionRoles: "These roles can create and share workspaces in Postman and approve org-wide visibility requests.",
   messagePlaceholder: "Workspace creation is managed by your IT team. Submit a request through your company's IT portal or contact your admin for access.",
   previewLabel: "Workspace creation restricted",
+  previewButton: "Show Preview",
   close: "Close",
   save: "Save Changes",
   cancel: "Cancel",
@@ -286,7 +287,7 @@ export default function WorkspaceGovernanceSetting() {
                     className="preview-btn"
                     onClick={() => { setShowPreview(true); track("governance_preview_opened", {}); }}
                   >
-                    {t("previewLabel")}
+                    {t("previewButton")}
                   </button>
                 </div>
 
