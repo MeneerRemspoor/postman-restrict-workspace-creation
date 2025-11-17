@@ -113,7 +113,7 @@ html, body, #root { height: 100%; }
   border: 1px solid #E5E7EB; background: #F9FAFB; border-radius: 6px; font-size: 13px; color: #111827; padding: 4px 6px;
 }
 .message-toolbar button:hover { background: #F3F4F6; }
-.preview-btn { border: 1px solid #D1D5DB; background: #FFFFFF; color: #111827; border-radius: 6px; font-size: 13px; padding: 6px 12px; }
+.preview-btn { margin-top: 12px; border: 1px solid #D1D5DB; background: #FFFFFF; color: #111827; border-radius: 6px; font-size: 13px; padding: 6px 12px; align-self: flex-start; }
 .preview-btn:hover { background: #F9FAFB; }
 .save-cluster { margin-top: 40px; }
 
