@@ -103,8 +103,8 @@ html, body, #root { height: 100%; }
 
 /* Normalized field cluster */
 .field { margin-bottom: 28px; }
-.field-label { font-size: 13px; font-weight: 600; color: var(--content-secondary); margin-bottom: 4px; }
-.field-helper { font-size: 12px; color: var(--content-secondary); margin-bottom: 8px; line-height: 1.5; }
+.field-label { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--content-secondary); margin-bottom: 4px; }
+.field-helper { font-size: 11px; line-height: 16px; color: var(--content-secondary); margin-bottom: 8px; }
 .field input, .field textarea {
   font-size: 14px; border: 1px solid #D1D5DB; border-radius: 8px; padding: 10px 12px; width: 100%;
 }
