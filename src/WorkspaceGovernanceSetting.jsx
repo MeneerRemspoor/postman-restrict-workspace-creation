@@ -8,12 +8,12 @@ const messages = {
   sectionPeopleWhoCanCreate: "People who can create workspaces:",
   optionAll: "All team members",
   optionAllHelp: "All team members can create organization-wide internal workspaces, except partners and guests.",
-  optionRoles: "Specific roles or groups",
-  optionIT: "Via IT request only",
+  optionRoles: "Only specific roles or groups",
+  optionIT: "Only via IT request",
   descAll: "All team members can create organization-wide internal workspaces, except partners and guests.",
   descRoles: "Only selected roles or groups can create organization-wide internal workspaces. Others request approval for creation or visibility changes to organization-wide.",
   descIT: "Members can’t create workspaces directly in Postman. Requests go through your company’s IT process. Exception roles can still create in Postman and review visibility changes.",
-  labelRolesGroups: "Reviewers",
+  labelRolesGroups: "Selected roles",
   labelExceptionRoles: "Exception roles",
   subtleRolesGroups: "These reviewers can create organization-wide workspaces and approve visibility changes.",
   subtleExceptionRoles: "These roles can still create workspaces in Postman and review visibility changes.",
@@ -230,44 +230,47 @@ export default function WorkspaceGovernanceSetting() {
                 <div className="field">
                   <label className="field-label">{t("labelRolesGroups")}</label>
                   <p className="field-helper">{t("subtleRolesGroups")}</p>
-                  <div className={`w-full rounded-md border ${rolesRequiredError ? 'border-red-400' : 'border-neutral-300'} px-2 py-2`} onClick={() => setShowPeopleMenu((s) => !s)}>
-                  <div className="flex flex-wrap gap-2">
-                    {rolesOrGroups.map((p) => (
-                      <span key={p} className="inline-flex items-center gap-1 rounded-full bg-neutral-100 px-2 py-1 text-xs">
-                        {p}
-                        <button aria-label={`Remove ${p}`} onClick={(e) => { e.stopPropagation(); removePerson(p); }} className="text-neutral-500">×</button>
-                      </span>
-                    ))}
+                  <div className={`w-full rounded-md border ${rolesRequiredError ? 'border-red-400 ring-2 ring-red-200' : showPeopleMenu ? 'border-blue-500 ring-2 ring-blue-200' : 'border-neutral-300'} px-3 py-2 min-h-[42px] flex flex-wrap gap-2 items-center cursor-text bg-white`} onClick={() => setShowPeopleMenu((s) => !s)}>
+                    {rolesOrGroups.length === 0 ? (
+                      <span className="text-sm text-neutral-400">Search for people or groups</span>
+                    ) : (
+                      rolesOrGroups.map((p) => (
+                        <span key={p} className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-2.5 py-1 text-xs font-medium text-blue-700">
+                          {p}
+                          <button aria-label={`Remove ${p}`} onClick={(e) => { e.stopPropagation(); removePerson(p); }} className="text-blue-500 hover:text-blue-700 leading-none">×</button>
+                        </span>
+                      ))
+                    )}
                     <input
-                      className="flex-1 min-w-[12rem] outline-none text-sm"
-                      placeholder="Search for people or groups"
+                      className="flex-1 min-w-[12rem] outline-none text-sm bg-transparent"
+                      placeholder=""
                       value={peopleInput}
                       onChange={(e) => setPeopleInput(e.target.value)}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter') { e.preventDefault(); addPerson(); setTouched(true); }
                       }}
+                      onFocus={() => setShowPeopleMenu(true)}
                     />
                   </div>
-                </div>
-                {rolesRequiredError && <p className="text-xs text-red-600">{rolesRequiredError}</p>}
-                {showPeopleMenu && (
-                  <div className="absolute z-20 mt-2 w-full max-w-xl rounded-md border border-neutral-200 bg-white p-2 shadow-xl">
-                    {peopleSuggestions.map((s) => (
-                      <button
-                        key={s}
-                        className="block w-full text-left px-3 py-2 text-sm hover:bg-neutral-100"
-                        onClick={() => {
-                          if (!rolesOrGroups.includes(s)) setRolesOrGroups((p) => [...p, s]);
-                          setShowPeopleMenu(false);
-                          setPeopleInput("");
-                          setTouched(true);
-                        }}
-                      >
-                        {s}
-                      </button>
-                    ))}
-                  </div>
-                )}
+                  {rolesRequiredError && <p className="text-xs text-red-600 mt-1">{rolesRequiredError}</p>}
+                  {showPeopleMenu && (
+                    <div className="absolute z-20 mt-2 w-full max-w-xl rounded-lg border border-neutral-200 bg-white shadow-lg">
+                      {peopleSuggestions.map((s) => (
+                        <button
+                          key={s}
+                          className="block w-full text-left px-4 py-2.5 text-sm hover:bg-neutral-50 first:rounded-t-lg last:rounded-b-lg"
+                          onClick={() => {
+                            if (!rolesOrGroups.includes(s)) setRolesOrGroups((p) => [...p, s]);
+                            setShowPeopleMenu(false);
+                            setPeopleInput("");
+                            setTouched(true);
+                          }}
+                        >
+                          {s}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
             )}
@@ -300,33 +303,38 @@ export default function WorkspaceGovernanceSetting() {
                   </button>
                 </div>
 
-                <div ref={roleBoxRef} className="field">
+                <div ref={roleBoxRef} className="field relative">
                   <label className="field-label">{t("labelExceptionRoles")}</label>
                   <p className="field-helper">{t("subtleExceptionRoles")}</p>
-                  <div className="flex flex-wrap gap-2 pt-2 rounded-md border border-neutral-300 px-2 py-2" onClick={() => setShowRoleMenu((s) => !s)}>
-                    {exceptionRoles.map((r) => (
-                      <span key={r} className="inline-flex items-center gap-1 rounded-full bg-neutral-100 px-2 py-1 text-xs">
-                        {r}
-                        <button aria-label={`Remove ${r}`} onClick={(e) => { e.stopPropagation(); toggleRole(r); setTouched(true); }} className="text-neutral-500">×</button>
-                      </span>
-                    ))}
+                  <div className={`w-full rounded-md border ${showRoleMenu ? 'border-blue-500 ring-2 ring-blue-200' : 'border-neutral-300'} px-3 py-2 min-h-[42px] flex flex-wrap gap-2 items-center cursor-text bg-white`} onClick={() => setShowRoleMenu((s) => !s)}>
+                    {exceptionRoles.length === 0 ? (
+                      <span className="text-sm text-neutral-400">Search for roles</span>
+                    ) : (
+                      exceptionRoles.map((r) => (
+                        <span key={r} className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-2.5 py-1 text-xs font-medium text-blue-700">
+                          {r}
+                          <button aria-label={`Remove ${r}`} onClick={(e) => { e.stopPropagation(); toggleRole(r); setTouched(true); }} className="text-blue-500 hover:text-blue-700 leading-none">×</button>
+                        </span>
+                      ))
+                    )}
                   </div>
                   {showRoleMenu && (
-                    <div className="absolute z-20 mt-2 w-full max-w-md rounded-md border border-neutral-200 bg-white p-3 shadow-xl">
-                      <div className="grid grid-cols-2 gap-4 text-sm">
+                    <div className="absolute z-20 mt-2 w-full max-w-md rounded-lg border border-neutral-200 bg-white p-4 shadow-lg">
+                      <div className="grid grid-cols-2 gap-6">
                         {allRoles.map(({ category, roles }) => (
                           <div key={category}>
-                            <div className="mb-2 font-medium text-neutral-700">{category}</div>
+                            <div className="mb-3 text-xs font-semibold text-neutral-500 uppercase tracking-wide">{category}</div>
                             <div className="space-y-2">
                               {roles.map((role) => (
-                                <label key={role} className={`flex items-center gap-2 ${role === 'Developer' ? 'opacity-50' : ''}`}>
+                                <label key={role} className={`flex items-center gap-2.5 cursor-pointer ${role === 'Developer' ? 'opacity-50 cursor-not-allowed' : 'hover:bg-neutral-50 -mx-1 px-1 py-1 rounded'}`}>
                                   <input
                                     type="checkbox"
                                     disabled={role === 'Developer'}
                                     checked={exceptionRoles.includes(role)}
                                     onChange={() => { toggleRole(role); setTouched(true); }}
+                                    className="w-4 h-4 rounded border-neutral-300 text-blue-600 focus:ring-blue-500"
                                   />
-                                  {role}
+                                  <span className="text-sm text-neutral-700">{role}</span>
                                 </label>
                               ))}
                             </div>
