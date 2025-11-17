@@ -11,7 +11,7 @@ const messages = {
   optionIT: "Fully restricted",
   descAll: "All members can create and share Internal workspaces, except partners and guests. Creating Partner or Public workspaces may require approval.",
   descRoles: "All members can create Internal workspaces. Only specific roles can make workspaces visible across the organization. Others must request approval. Partner or Public workspaces may require approval.",
-  descIT: "Only people with specified roles can create workspaces in Postman. Other members must submit requests through your company's IT process. Sharing workspaces org-wide requires approval from those roles.",
+  descIT: "Only people with specified roles can create workspaces in Postman directly. Other members must submit requests through your company's IT process. Sharing workspaces org-wide requires approval from those roles.",
   labelRolesGroups: "Exception roles",
   labelExceptionRoles: "Exception roles",
   subtleRolesGroups: "These roles can create and share workspaces with org-wide visibility and approve visibility requests.",
@@ -265,32 +265,6 @@ export default function WorkspaceGovernanceSetting() {
 
             {governanceLevel === GovernanceLevels.IT_REQUEST_ONLY && (
               <div className="mt-8">
-                <div className="field">
-                  <label className="field-label">Custom message</label>
-                  <p className="field-helper">This message is shown when members try to create a workspace in Postman.</p>
-                  <div className="message-toolbar">
-                    <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n**bold**" : "**bold**"))}><strong>B</strong></button>
-                    <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n*italic*" : "*italic*"))}><em>I</em></button>
-                    <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? '\n[link](https://example.com)' : '[link](https://example.com)'))}>Link</button>
-                    <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n- item" : "- item"))}>List</button>
-                    <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n`code`" : "`code`"))}>Code</button>
-                  </div>
-                  <textarea
-                    className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-300"
-                    rows={4}
-                    value={itRequestMessage}
-                    onChange={(e) => { setItRequestMessage(e.target.value); setTouched(true); }}
-                    placeholder={t("messagePlaceholder")}
-                    maxLength={1000}
-                  />
-                  <button
-                    className="preview-btn"
-                    onClick={() => { setShowPreview(true); track("governance_preview_opened", {}); }}
-                  >
-                    {t("previewButton")}
-                  </button>
-                </div>
-
                 <div ref={roleBoxRef} className="field relative">
                   <label className="field-label">{t("labelExceptionRoles")}</label>
                   <p className="field-helper">{t("subtleExceptionRoles")}</p>
@@ -331,6 +305,32 @@ export default function WorkspaceGovernanceSetting() {
                       </div>
                     </div>
                   )}
+                </div>
+
+                <div className="field">
+                  <label className="field-label">Custom message</label>
+                  <p className="field-helper">This message is shown when members try to create a workspace in Postman.</p>
+                  <div className="message-toolbar">
+                    <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n**bold**" : "**bold**"))}><strong>B</strong></button>
+                    <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n*italic*" : "*italic*"))}><em>I</em></button>
+                    <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? '\n[link](https://example.com)' : '[link](https://example.com)'))}>Link</button>
+                    <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n- item" : "- item"))}>List</button>
+                    <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n`code`" : "`code`"))}>Code</button>
+                  </div>
+                  <textarea
+                    className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-300"
+                    rows={4}
+                    value={itRequestMessage}
+                    onChange={(e) => { setItRequestMessage(e.target.value); setTouched(true); }}
+                    placeholder={t("messagePlaceholder")}
+                    maxLength={1000}
+                  />
+                  <button
+                    className="preview-btn"
+                    onClick={() => { setShowPreview(true); track("governance_preview_opened", {}); }}
+                  >
+                    {t("previewButton")}
+                  </button>
                 </div>
               </div>
             )}
