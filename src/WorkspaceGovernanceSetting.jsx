@@ -326,7 +326,7 @@ export default function WorkspaceGovernanceSetting() {
                             <div className="mb-3 text-xs font-semibold text-neutral-500 uppercase tracking-wide">{category}</div>
                             <div className="space-y-2">
                               {roles.map((role) => (
-                                <label key={role} className={`flex items-center gap-2.5 cursor-pointer ${role === 'Developer' ? 'opacity-50 cursor-not-allowed' : 'hover:bg-neutral-50 -mx-1 px-1 py-1 rounded'}`}>
+                                <label key={role} className={`flex items-center gap-2 cursor-pointer ${role === 'Developer' ? 'opacity-50 cursor-not-allowed' : 'hover:bg-neutral-50 -mx-1 px-1 py-1 rounded'}`}>
                                   <input
                                     type="checkbox"
                                     disabled={role === 'Developer'}
