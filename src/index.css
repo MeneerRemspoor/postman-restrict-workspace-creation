@@ -99,7 +99,7 @@ html, body, #root { height: 100%; }
 }
 .card-label { font-size: 14px; font-weight: 400; color: #111827; }
 .card.selected .card-label { font-weight: 600; }
-.card-description { font-size: 14px; color: #111827; line-height: 1.5; margin-top: 0; margin-bottom: 24px !important; max-width: 90%; }
+.card-description { font-size: 14px; color: #111827; line-height: 1.5; margin-top: 0; margin-bottom: 32px !important; max-width: 90%; }
 
 /* Normalized field cluster */
 .field { margin-bottom: 28px; }
