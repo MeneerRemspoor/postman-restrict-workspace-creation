@@ -10,7 +10,7 @@ const messages = {
   optionRoles: "Limited restrictions",
   optionIT: "Fully restricted",
   descAll: "All members can create Internal workspaces and share them org-wide, except partners and guests. Creating Partner or Public workspaces may require approval.",
-  descRoles: "All members can create Internal workspaces. Only selected people can share workspaces org-wide. Others must request their approval. Creating Partner and Public workspaces may require approval.",
+  descRoles: "All members can create Internal workspaces. Only selected people can share workspaces org-wide. Others require their approval. Creating Partner and Public workspaces may require approval.",
   descIT: "Only selected roles can create workspaces in Postman directly. Others must request workspaces through your IT portal. Creating Partner and Public workspaces may require additional approval.",
   labelRolesGroups: "People and groups",
   labelExceptionRoles: "Roles",
@@ -234,7 +234,7 @@ export default function WorkspaceGovernanceSetting() {
                 <div className="field">
                   <label className="field-label">{t("labelRolesGroups")}</label>
                   <p className="field-helper">{t("subtleRolesGroups")}</p>
-                  <div className={`w-full rounded-md border ${rolesRequiredError ? 'border-red-400' : showPeopleMenu ? 'border-blue-500' : 'border-neutral-300'} px-3 py-2 min-h-[42px] flex flex-wrap gap-2 items-center cursor-text bg-white transition-colors`} onClick={() => setShowPeopleMenu((s) => !s)}>
+                  <div className={`w-full rounded-md border ${rolesRequiredError ? 'border-red-400' : showPeopleMenu ? 'border-blue-500' : 'border-neutral-300'} px-3 py-2 min-h-[42px] flex flex-wrap gap-2 items-center cursor-text bg-white transition-colors`} onClick={() => setShowPeopleMenu(true)}>
                     {rolesOrGroups.length === 0 ? (
                       <span className="text-sm text-neutral-400">Search for people or groups</span>
                     ) : (
@@ -246,7 +246,7 @@ export default function WorkspaceGovernanceSetting() {
                       ))
                     )}
                     <input
-                      className="flex-1 min-w-[12rem] outline-none text-sm bg-transparent"
+                      className="flex-1 min-w-[12rem] outline-none text-sm bg-transparent border-0"
                       placeholder=""
                       value={peopleInput}
                       onChange={(e) => setPeopleInput(e.target.value)}
