@@ -116,7 +116,6 @@ export default function WorkspaceGovernanceSetting() {
   };
 
   const toggleRole = (role) => {
-    if (role === "Developer") return;
     setExceptionRoles((prev) => (prev.includes(role) ? prev.filter((r) => r !== role) : [...prev, role]));
   };
   const addPerson = () => {
@@ -305,10 +304,9 @@ export default function WorkspaceGovernanceSetting() {
                             <div className="mb-3 text-xs font-semibold text-neutral-500 uppercase tracking-wide text-left">{category}</div>
                             <div className="space-y-2">
                               {roles.map((role) => (
-                                <label key={role} className={`cursor-pointer ${role === 'Developer' ? 'opacity-50 cursor-not-allowed' : 'hover:bg-neutral-50 -mx-1 px-1 py-1 rounded'}`}>
+                                <label key={role} className="cursor-pointer hover:bg-neutral-50 -mx-1 px-1 py-1 rounded">
                                   <input
                                     type="checkbox"
-                                    disabled={role === 'Developer'}
                                     checked={exceptionRoles.includes(role)}
                                     onChange={() => { toggleRole(role); setTouched(true); }}
                                     className="rounded border-neutral-300 text-blue-600 focus:ring-blue-500"
