@@ -235,7 +235,7 @@ export default function WorkspaceGovernanceSetting() {
                 <div className="field">
                   <label className="field-label">{t("labelRolesGroups")}</label>
                   <p className="field-helper">{t("subtleRolesGroups")}</p>
-                  <div className={`w-full rounded-md border ${rolesRequiredError ? 'border-red-400 ring-2 ring-red-200' : showPeopleMenu ? 'border-blue-500 ring-2 ring-blue-200' : 'border-neutral-300'} px-3 py-2 min-h-[42px] flex flex-wrap gap-2 items-center cursor-text bg-white`} onClick={() => setShowPeopleMenu((s) => !s)}>
+                  <div className={`w-full rounded-md border ${rolesRequiredError ? 'border-red-400' : showPeopleMenu ? 'border-blue-500' : 'border-neutral-300'} px-3 py-2 min-h-[42px] flex flex-wrap gap-2 items-center cursor-text bg-white transition-colors`} onClick={() => setShowPeopleMenu((s) => !s)}>
                     {rolesOrGroups.length === 0 ? (
                       <span className="text-sm text-neutral-400">Search for people or groups</span>
                     ) : (
