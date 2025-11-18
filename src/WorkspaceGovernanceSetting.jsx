@@ -10,11 +10,11 @@ const messages = {
   optionRoles: "Limited restrictions",
   optionIT: "Fully restricted",
   descAll: "All members can create and share Internal workspaces, except partners and guests. Creating Partner or Public workspaces may require approval.",
-  descRoles: "All members can create Internal workspaces. Only specific roles can share workspaces org-wide. Others must request approval. Partner and Public workspaces may require approval.",
+  descRoles: "All members can create Internal workspaces. Only specific people and groups can share workspaces org-wide. Others must request approval. Partner and Public workspaces may require approval.",
   descIT: "Only specific roles can create workspaces in Postman directly. Others must use your company's IT portal. Sharing workspaces org-wide requires approval from those roles.",
-  labelRolesGroups: "Trusted roles",
+  labelRolesGroups: "Users and groups",
   labelExceptionRoles: "Trusted roles",
-  subtleRolesGroups: "These roles can create and approve org-wide workspaces.",
+  subtleRolesGroups: "These people can create and approve org-wide workspaces.",
   subtleExceptionRoles: "These roles can create workspaces in Postman directly and approve org-wide visibility.",
   messagePlaceholder: "Workspace creation is managed by your IT team. To create one, submit a request through your company's IT portal.",
   previewLabel: "Workspace creation restricted",
@@ -223,7 +223,7 @@ export default function WorkspaceGovernanceSetting() {
                   <p className="field-helper">{t("subtleRolesGroups")}</p>
                   <div className={`w-full rounded-md border ${rolesRequiredError ? 'border-red-400 ring-2 ring-red-200' : showReviewersMenu ? 'border-blue-500 ring-2 ring-blue-200' : 'border-neutral-300'} px-3 py-2 min-h-[42px] flex flex-wrap gap-2 items-center cursor-text bg-white`} onClick={() => setShowReviewersMenu((s) => !s)}>
                     {rolesOrGroups.length === 0 ? (
-                      <span className="text-sm text-neutral-400">Search for roles</span>
+                      <span className="text-sm text-neutral-400">Search for users or groups</span>
                     ) : (
                       rolesOrGroups.map((r) => (
                         <span key={r} className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-2.5 py-1 text-xs font-medium text-blue-700">
