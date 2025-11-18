@@ -325,28 +325,46 @@ export default function WorkspaceGovernanceSetting() {
                 <div className="field">
                   <label className="field-label">Custom message</label>
                   <p className="field-helper">This message appears when someone tries to create a workspace in Postman.</p>
-                  <div style={{ backgroundColor: '#F9F9F9', padding: '16px', borderRadius: '8px' }}>
-                    <div className="message-toolbar">
-                      <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n**bold**" : "**bold**"))}><strong>B</strong></button>
-                      <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n*italic*" : "*italic*"))}><em>I</em></button>
-                      <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? '\n[link](https://example.com)' : '[link](https://example.com)'))}>Link</button>
-                      <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n- item" : "- item"))}>List</button>
-                      <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n`code`" : "`code`"))}>Code</button>
+                  <div style={{ backgroundColor: '#F9F9F9', padding: '16px', borderRadius: '8px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', alignItems: 'start' }}>
+                    <div>
+                      <div className="message-toolbar">
+                        <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n**bold**" : "**bold**"))}><strong>B</strong></button>
+                        <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n*italic*" : "*italic*"))}><em>I</em></button>
+                        <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? '\n[link](https://example.com)' : '[link](https://example.com)'))}>Link</button>
+                        <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n- item" : "- item"))}>List</button>
+                        <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n`code`" : "`code`"))}>Code</button>
+                      </div>
+                      <textarea
+                        className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-300"
+                        style={{ height: '140px' }}
+                        value={itRequestMessage}
+                        onChange={(e) => { setItRequestMessage(e.target.value); setTouched(true); }}
+                        placeholder={t("messagePlaceholder")}
+                        maxLength={1000}
+                      />
+                      <button
+                        className="preview-btn"
+                        onClick={() => { setShowPreview(true); track("governance_preview_opened", {}); }}
+                      >
+                        {t("previewButton")}
+                      </button>
                     </div>
-                    <textarea
-                      className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-300"
-                      rows={4}
-                      value={itRequestMessage}
-                      onChange={(e) => { setItRequestMessage(e.target.value); setTouched(true); }}
-                      placeholder={t("messagePlaceholder")}
-                      maxLength={1000}
-                    />
-                    <button
-                      className="preview-btn"
-                      onClick={() => { setShowPreview(true); track("governance_preview_opened", {}); }}
-                    >
-                      {t("previewButton")}
-                    </button>
+                    <div style={{ width: '100%' }}>
+                      <img 
+                        src="https://i.ibb.co/spZBy5XM/f5f031ba-575f-4c25-9d7a-728b2eb2a3d1.png" 
+                        alt="Workspace creation illustration" 
+                        style={{ 
+                          width: '100%', 
+                          height: 'auto', 
+                          maxWidth: '100%', 
+                          borderRadius: '8px', 
+                          display: 'block', 
+                          objectFit: 'contain',
+                          marginTop: '8px',
+                          opacity: 0.8
+                        }}
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
