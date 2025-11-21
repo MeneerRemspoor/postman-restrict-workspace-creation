@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import AdminSettingsLayout from "./components/AdminSettingsLayout.tsx";
+import { PreviewBar, ImageOverlay, usePreviewImage } from "./components/PreviewUI.tsx";
 
 const messages = {
   title: "Workspace governance",
@@ -16,7 +17,7 @@ const messages = {
   labelExceptionRoles: "Roles",
   subtleRolesGroups: "Can create and approve org-wide workspaces.",
   subtleExceptionRoles: "Can create workspaces in Postman directly.",
-  messagePlaceholder: "Workspace creation is managed by your IT team. To create one, submit a request through your company's IT portal.",
+  messagePlaceholder: "Hi all, We’ve disabled the creation of workspaces directly in Postman. To create one, submit a request through our IT portal.",
   previewLabel: "Workspace creation restricted",
   previewButton: "Show Preview",
   close: "Close",
@@ -100,6 +101,8 @@ export default function WorkspaceGovernanceSetting() {
 
   const [showPreview, setShowPreview] = useState(false);
   const [touched, setTouched] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const previewBtnRef = useRef(null);
 
   const radioRefs = [useRef(null), useRef(null), useRef(null)];
   const selectedIndex = [GovernanceLevels.ALL_MEMBERS, GovernanceLevels.SPECIFIC_ROLES, GovernanceLevels.IT_REQUEST_ONLY].indexOf(governanceLevel);
@@ -171,9 +174,24 @@ export default function WorkspaceGovernanceSetting() {
   const convertMarkdownLinks = (text) => {
     const safe = text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     const withLinks = safe.replace(/\[([^\]]+)\]\((https?:\/\/[^\)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer" class="text-blue-600 underline">$1</a>');
-    const auto = withLinks.replace(/(https?:\/\/[^\s)]+)/g, '<a href="$1" target="_blank" rel="noreferrer" class="text-blue-600 underline">$1</a>');
-    return auto.replace(/\n/g, "<br/>");
+    // We intentionally skip auto-linking of bare URLs to avoid corrupting existing anchor markup.
+    return withLinks.replace(/\n/g, "<br/>");
   };
+
+  const ensurePortalLink = (text) => {
+    if (!text) return "";
+    if (/\[IT portal\]\(/.test(text)) return text;
+    return text.replace(/IT portal/g, "[IT portal](https://example.com)");
+  };
+
+  // Preview bar mapping from existing governanceLevel to preview variants
+  const previewGovernance =
+    governanceLevel === GovernanceLevels.ALL_MEMBERS
+      ? "off"
+      : governanceLevel === GovernanceLevels.SPECIFIC_ROLES
+      ? "limited"
+      : "full";
+  const previewImgSrc = usePreviewImage(previewGovernance);
 
   return (
     <AdminSettingsLayout title={t("title")} subtitle={t("subtitle")}>
@@ -324,8 +342,8 @@ export default function WorkspaceGovernanceSetting() {
 
                 <div className="field">
                   <label className="field-label">Custom message</label>
-                  <p className="field-helper">This message appears when someone tries to create a workspace in Postman.</p>
-                  <div style={{ backgroundColor: '#F9F9F9', padding: '16px', borderRadius: '8px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px', alignItems: 'start' }}>
+                  <p className="field-helper">Developers see this when they try to create a workspace</p>
+                  <div style={{ backgroundColor: '#F9F9F9', padding: '16px', borderRadius: '8px' }}>
                     <div>
                       <div className="message-toolbar">
                         <button onClick={() => setItRequestMessage((v) => v + (v && !v.endsWith("\n") ? "\n**bold**" : "**bold**"))}><strong>B</strong></button>
@@ -348,22 +366,6 @@ export default function WorkspaceGovernanceSetting() {
                       >
                         {t("previewButton")}
                       </button>
-                    </div>
-                    <div style={{ width: '100%' }}>
-                      <img 
-                        src="https://i.ibb.co/spZBy5XM/f5f031ba-575f-4c25-9d7a-728b2eb2a3d1.png" 
-                        alt="Workspace creation illustration" 
-                        style={{ 
-                          width: '100%', 
-                          height: 'auto', 
-                          maxWidth: '100%', 
-                          borderRadius: '8px', 
-                          display: 'block', 
-                          objectFit: 'contain',
-                          marginTop: '8px',
-                          opacity: 0.8
-                        }}
-                      />
                     </div>
                   </div>
                 </div>
@@ -389,24 +391,47 @@ export default function WorkspaceGovernanceSetting() {
       </div>
 
       {showPreview && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/30">
-          <div className="w-full max-w-2xl rounded-lg bg-white p-6 shadow-2xl">
-            <div className="flex items-start justify-between">
-              <h3 className="text-xl font-medium">{t("previewLabel")}</h3>
-              <button aria-label="Close" onClick={() => setShowPreview(false)} className="text-neutral-500">✕</button>
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/30" onClick={() => setShowPreview(false)}>
+          <div
+            className="w-full max-w-3xl rounded-lg bg-white p-6 shadow-2xl"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Preview of Create workspace page"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 className="text-2xl font-semibold text-neutral-900">Workspace creation managed by your IT team</h3>
+            <div className="mt-2 flex items-center gap-2 text-sm text-neutral-600">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4 text-neutral-500" aria-hidden="true">
+                <path d="M1.5 6.75A2.25 2.25 0 013.75 4.5h16.5A2.25 2.25 0 0122.5 6.75v10.5A2.25 2.25 0 0120.25 19.5H3.75A2.25 2.25 0 011.5 17.25V6.75zm2.659-.75a.75.75 0 00-.659.39l8.25 5.25 8.25-5.25a.75.75 0 00-.659-.39H4.159zM21 8.091l-7.747 4.935a1.5 1.5 0 01-1.506 0L4 8.091v9.159c0 .414.336.75.75.75h15a.75.75 0 00.75-.75V8.091z" />
+              </svg>
+              <span>Message from your IT Admins</span>
             </div>
-            <div
-              className="mt-4 text-neutral-800 text-left prose prose-neutral max-w-none"
-              dangerouslySetInnerHTML={{ __html: convertMarkdownLinks(itRequestMessage) }}
-            />
-            <div className="mt-6 flex justify-end">
+            <div className="mt-4 rounded-md border border-neutral-200 bg-neutral-100 p-5">
+              <div
+                className="font-mono text-[15px] leading-7 text-neutral-900"
+                dangerouslySetInnerHTML={{ __html: convertMarkdownLinks(ensurePortalLink(itRequestMessage)) }}
+              />
+            </div>
+            <div className="mt-6">
               <button className="rounded-md px-3 py-2 text-sm font-medium ring-1 ring-neutral-300 hover:bg-neutral-100" onClick={() => setShowPreview(false)}>
-                Got It
+                Go Back
               </button>
             </div>
           </div>
         </div>
       )}
+
+      <PreviewBar
+        governance={previewGovernance}
+        onPreview={() => setPreviewOpen(true)}
+        buttonRef={previewBtnRef}
+      />
+      <ImageOverlay
+        isOpen={previewOpen}
+        onClose={() => setPreviewOpen(false)}
+        imgSrc={previewImgSrc}
+        returnFocusRef={previewBtnRef}
+      />
     </AdminSettingsLayout>
   );
 }
