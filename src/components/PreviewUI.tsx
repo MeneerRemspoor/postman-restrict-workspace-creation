@@ -113,10 +113,10 @@ export function PreviewBar({
 }) {
   const label =
     governance === "off"
-      ? "No restrictions"
+      ? "Open"
       : governance === "limited"
-      ? "Limited restrictions"
-      : "Fully restricted";
+      ? "Role-based"
+      : "Admin-managed";
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50">

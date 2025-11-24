@@ -3,21 +3,21 @@ import AdminSettingsLayout from "./components/AdminSettingsLayout.tsx";
 import { PreviewBar, ImageOverlay, usePreviewImage } from "./components/PreviewUI.tsx";
 
 const messages = {
-  title: "Workspace governance",
-  subtitle: "Control how workspaces are created and shared in your organization.",
-  sectionPeopleWhoCanCreate: "Workspace governance level",
-  optionAll: "No restrictions",
+  title: "Workspace creation permissions",
+  subtitle: "Manage how workspaces are created and shared in your organization.",
+  sectionPeopleWhoCanCreate: "Workspace creation mode",
+  optionAll: "Open",
   optionAllHelp: "All organization members can create workspaces, except partners and guests. Approvals may still apply for Partner or Public workspaces.",
-  optionRoles: "Limited restrictions",
-  optionIT: "Fully restricted",
-  descAll: "All members can create Internal workspaces and share them org-wide, except partners and guests. Creating Partner or Public workspaces may require approval.",
-  descRoles: "All members can create Internal workspaces. Only selected people can share workspaces org-wide. Others require their approval. Creating Partner or Public workspaces may require approval.",
-  descIT: "Only selected roles can create workspaces in Postman directly. Others must request workspaces through your IT portal. Creating Partner and Public workspaces may require additional approval.",
+  optionRoles: "Role-based",
+  optionIT: "Admin-managed",
+  descAll: "All members can create internal workspaces and share them across your organization, except partners and guests. Creating Partner or Public workspaces may require approval.",
+  descRoles: "All members can create internal workspaces. Selected roles can share workspaces across your organization; others need approval. Creating Partner or Public workspaces may require approval.",
+  descIT: "Only selected roles can create workspaces in Postman. Others must request them through your IT system. Creating Partner or Public workspaces may require additional approval.",
   labelRolesGroups: "People and groups",
   labelExceptionRoles: "Roles",
-  subtleRolesGroups: "Can create and approve org-wide workspaces.",
+  subtleRolesGroups: "Can create or approve workspaces across your organization.",
   subtleExceptionRoles: "Can create workspaces in Postman directly.",
-  messagePlaceholder: "Hi all, We’ve disabled the creation of workspaces directly in Postman. To create one, submit a request through our IT portal.",
+  messagePlaceholder: "Hi all, We've disabled the creation of workspaces directly in Postman. To create one, submit a request through our IT portal.",
   previewLabel: "Workspace creation restricted",
   previewButton: "Show Preview",
   close: "Close",
@@ -342,7 +342,7 @@ export default function WorkspaceGovernanceSetting() {
 
                 <div className="field">
                   <label className="field-label">Custom message</label>
-                  <p className="field-helper">Developers see this when they try to create a workspace</p>
+                  <p className="field-helper">Shown to team members when they try to create a workspace in Postman.</p>
                   <div style={{ backgroundColor: '#F9F9F9', padding: '16px', borderRadius: '8px' }}>
                     <div>
                       <div className="message-toolbar">
