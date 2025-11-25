@@ -11,7 +11,7 @@ const messages = {
   optionRoles: "Role-based",
   optionIT: "Admin-managed",
   descAll: "All members can create internal workspaces and share them across your organization, except partners and guests. Creating Partner or Public workspaces may require approval.",
-  descRoles: "All members can create internal workspaces. Selected roles can share workspaces across your organization; others need approval. Creating Partner or Public workspaces may require approval.",
+  descRoles: "All members can create internal workspaces. Selected people can share workspaces across your organization; others need approval. Creating Partner or Public workspaces may require approval.",
   descIT: "Only selected roles can create workspaces in Postman. Others must request them through your IT system. Creating Partner or Public workspaces may require additional approval.",
   labelRolesGroups: "People and groups",
   labelExceptionRoles: "Roles",
