@@ -8,13 +8,13 @@ const messages = {
   sectionPeopleWhoCanCreate: "Workspace creation mode",
   optionAll: "Open",
   optionAllHelp: "All organization members can create workspaces, except partners and guests. Approvals may still apply for Partner or Public workspaces.",
-  optionRoles: "Role-based",
-  optionIT: "Admin-managed",
+  optionRoles: "Moderated",
+  optionIT: "Restricted",
   descAll: "All members can create internal workspaces and share them across your organization, except partners and guests. Creating Partner or Public workspaces may require approval.",
   descRoles: "All members can create internal workspaces. Selected people can share workspaces across your organization; others need approval. Creating Partner or Public workspaces may require approval.",
-  descIT: "Only selected roles can create workspaces in Postman. Others must request them through your IT system. Creating Partner or Public workspaces may require additional approval.",
+  descIT: "Only selected people can create workspaces in Postman. Others must request them through your IT system. Creating Partner or Public workspaces may require additional approval.",
   labelRolesGroups: "People and groups",
-  labelExceptionRoles: "Roles",
+  labelExceptionRoles: "People and groups",
   subtleRolesGroups: "Can create or approve workspaces across your organization.",
   subtleExceptionRoles: "Can create workspaces in Postman directly.",
   messagePlaceholder: "Hi all, We've disabled the creation of workspaces directly in Postman. To create one, submit a request through our IT portal.",
@@ -64,7 +64,7 @@ export default function WorkspaceGovernanceSetting() {
   const [governanceLevel, setGovernanceLevel] = useState(GovernanceLevels.ALL_MEMBERS);
   const [rolesOrGroups, setRolesOrGroups] = useState(["team-admins@example.com"]);
   const [itRequestMessage, setItRequestMessage] = useState(t("messagePlaceholder"));
-  const [exceptionRoles, setExceptionRoles] = useState(["Admin"]);
+  const [exceptionRoles, setExceptionRoles] = useState(["team-admins@example.com"]);
 
   const [showRoleMenu, setShowRoleMenu] = useState(false);
   const roleBoxRef = useRef(null);
@@ -144,7 +144,7 @@ export default function WorkspaceGovernanceSetting() {
     governanceLevel: GovernanceLevels.ALL_MEMBERS,
     rolesOrGroups: ["team-admins@example.com"],
     itRequestMessage: t("messagePlaceholder"),
-    exceptionRoles: ["Admin"],
+    exceptionRoles: ["team-admins@example.com"],
   };
   const isDirty =
     governanceLevel !== initialConfig.governanceLevel ||
@@ -302,40 +302,53 @@ export default function WorkspaceGovernanceSetting() {
                 <div ref={roleBoxRef} className="field relative">
                   <label className="field-label">{t("labelExceptionRoles")}</label>
                   <p className="field-helper">{t("subtleExceptionRoles")}</p>
-                  <div className={`w-full rounded-md border ${showRoleMenu ? 'border-blue-500 ring-2 ring-blue-200' : 'border-neutral-300'} px-3 py-2 min-h-[42px] flex flex-wrap gap-2 items-center cursor-text bg-white`} onClick={() => setShowRoleMenu((s) => !s)}>
+                  <div className={`w-full rounded-md border ${showRoleMenu ? 'border-blue-500' : 'border-neutral-300'} px-3 py-2 min-h-[42px] flex flex-wrap gap-2 items-center cursor-text bg-white transition-colors`} onClick={() => setShowRoleMenu(true)}>
                     {exceptionRoles.length === 0 ? (
-                      <span className="text-sm text-neutral-400">Search for roles</span>
+                      <span className="text-sm text-neutral-400">Search for people or groups</span>
                     ) : (
                       exceptionRoles.map((r) => (
                         <span key={r} className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-2.5 py-1 text-xs font-medium text-blue-700">
                           {r}
-                          <button aria-label={`Remove ${r}`} onClick={(e) => { e.stopPropagation(); toggleRole(r); setTouched(true); }} className="text-blue-500 hover:text-blue-700 leading-none">×</button>
+                          <button aria-label={`Remove ${r}`} onClick={(e) => { e.stopPropagation(); const person = r; setExceptionRoles((p) => p.filter((x) => x !== person)); setTouched(true); }} className="text-blue-500 hover:text-blue-700 leading-none">×</button>
                         </span>
                       ))
                     )}
+                    <input
+                      className="flex-1 min-w-[12rem] outline-none text-sm bg-transparent border-0"
+                      placeholder=""
+                      value={peopleInput}
+                      onChange={(e) => setPeopleInput(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') { 
+                          e.preventDefault(); 
+                          const v = peopleInput.trim();
+                          if (v && !exceptionRoles.includes(v)) {
+                            setExceptionRoles((p) => [...p, v]);
+                            setPeopleInput("");
+                            setShowRoleMenu(false);
+                            setTouched(true);
+                          }
+                        }
+                      }}
+                      onFocus={() => setShowRoleMenu(true)}
+                    />
                   </div>
                   {showRoleMenu && (
-                    <div className="absolute z-20 mt-2 w-full max-w-md rounded-lg border border-neutral-200 bg-white p-4 shadow-lg">
-                      <div className="grid grid-cols-2 gap-6 role-dropdown">
-                        {allRoles.map(({ category, roles }) => (
-                          <div key={category} className="text-left">
-                            <div className="mb-3 text-xs font-semibold text-neutral-500 uppercase tracking-wide text-left">{category}</div>
-                            <div className="space-y-2">
-                              {roles.map((role) => (
-                                <label key={role} className="cursor-pointer hover:bg-neutral-50 -mx-1 px-1 py-1 rounded">
-                                  <input
-                                    type="checkbox"
-                                    checked={exceptionRoles.includes(role)}
-                                    onChange={() => { toggleRole(role); setTouched(true); }}
-                                    className="rounded border-neutral-300 text-blue-600 focus:ring-blue-500"
-                                  />
-                                  <span className="text-sm text-neutral-700">{role}</span>
-                                </label>
-                              ))}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
+                    <div className="absolute z-20 mt-2 w-full max-w-xl rounded-lg border border-neutral-200 bg-white shadow-lg">
+                      {peopleSuggestions.filter(s => s.toLowerCase().includes(peopleInput.toLowerCase()) && !exceptionRoles.includes(s)).map((s) => (
+                        <button
+                          key={s}
+                          className="block w-full text-left px-4 py-2.5 text-sm hover:bg-neutral-50 first:rounded-t-lg last:rounded-b-lg"
+                          onClick={() => {
+                            if (!exceptionRoles.includes(s)) setExceptionRoles((p) => [...p, s]);
+                            setShowRoleMenu(false);
+                            setPeopleInput("");
+                            setTouched(true);
+                          }}
+                        >
+                          {s}
+                        </button>
+                      ))}
                     </div>
                   )}
                 </div>
@@ -399,7 +412,7 @@ export default function WorkspaceGovernanceSetting() {
             aria-label="Preview of Create workspace page"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="text-2xl font-semibold text-neutral-900">Workspace creation managed by your IT team</h3>
+            <h3 className="text-2xl font-semibold text-neutral-900">Workspace creation is restricted</h3>
             <div className="mt-2 flex items-center gap-2 text-sm text-neutral-600">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4 text-neutral-500" aria-hidden="true">
                 <path d="M1.5 6.75A2.25 2.25 0 013.75 4.5h16.5A2.25 2.25 0 0122.5 6.75v10.5A2.25 2.25 0 0120.25 19.5H3.75A2.25 2.25 0 011.5 17.25V6.75zm2.659-.75a.75.75 0 00-.659.39l8.25 5.25 8.25-5.25a.75.75 0 00-.659-.39H4.159zM21 8.091l-7.747 4.935a1.5 1.5 0 01-1.506 0L4 8.091v9.159c0 .414.336.75.75.75h15a.75.75 0 00.75-.75V8.091z" />

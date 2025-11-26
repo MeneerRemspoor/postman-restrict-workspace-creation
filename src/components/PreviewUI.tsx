@@ -3,7 +3,7 @@ import React, { useEffect, useMemo, useRef } from "react";
 const PREVIEW_IMAGES: Record<"off" | "limited" | "full", string> = {
   off: "https://i.ibb.co/WXgpQ2r/Workspace-governance-off.png",
   limited: "https://i.ibb.co/YFGKhtF1/Workspace-governance-limited.png",
-  full: "https://i.ibb.co/Y4XksxMC/Workspace-governance-fully-restricted.png",
+  full: "https://i.ibb.co/YFtxcNYG/Scherm-afbeelding-2025-11-26-om-15-51-49.png",
 };
 
 export function usePreviewImage(governance: "off" | "limited" | "full") {
@@ -115,8 +115,8 @@ export function PreviewBar({
     governance === "off"
       ? "Open"
       : governance === "limited"
-      ? "Role-based"
-      : "Admin-managed";
+      ? "Moderated"
+      : "Restricted";
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50">
